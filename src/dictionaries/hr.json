@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "title": "Cellar Hop Croatia – rezervirajte degustaciju u hrvatskim vinarijama",
+    "description": "Pronađite vinariju, odaberite termin i platite online. Degustacije od Istre do Pelješca, uz same vinare."
+  },
+  "nav": { "wineries": "Vinarije", "howItWorks": "Kako radi", "forWineries": "Za vinarije", "login": "Prijava za vinarije" },
+  "home": {
+    "title": "Rezervirajte degustaciju u hrvatskim vinarijama",
+    "subtitle": "Od Istre do Pelješca: odaberite vinariju, termin i platite online. Vinar vas očekuje.",
+    "search": { "region": "Regija", "anyRegion": "Cijela Hrvatska", "date": "Datum", "guests": "Gosti", "submit": "Traži" },
+    "comingSoon": "Rezervacije se otvaraju u travnju 2027. Prve vinarije se upravo upisuju.",
+    "stepsTitle": "Kako radi",
+    "steps": [
+      { "title": "Pronađite degustaciju", "text": "Tražite po regiji, sorti ili mjestu u kojem ste smješteni." },
+      { "title": "Rezervirajte ili pitajte", "text": "Rezervirajte odmah ili pošaljite jedan upit na više vinarija i uzmite prvu potvrdu." },
+      { "title": "Platite sigurno", "text": "Plaćanje karticom. Besplatno otkazivanje do 48 sati prije degustacije." },
+      { "title": "Upoznajte vinara", "text": "Adresu i upute dobivate u vaučeru, a nakon posjeta ocijenite vinariju." }
+    ]
+  },
+  "forWineries": {
+    "title": "Za vinarije",
+    "text": "Upis je besplatan. Plaćate samo proviziju na odrađene degustacije, a novac vam stiže 24 sata nakon što gosti odu.",
+    "cta": "Prijava u račun vinarije"
+  },
+  "auth": {
+    "title": "Prijava za vinarije",
+    "intro": "Upišite e-mail i poslat ćemo vam link za prijavu.",
+    "email": "E-mail",
+    "submit": "Pošalji link za prijavu",
+    "sent": "Provjerite pretinac: poslali smo vam link za prijavu.",
+    "error": "Link nije poslan. Pokušajte ponovo.",
+    "notConfigured": "Prijava još nije postavljena u ovoj probnoj verziji."
+  },
+  "dashboard": {
+    "title": "Vaša vinarija",
+    "signedInAs": "Prijavljeni ste kao",
+    "comingSoon": "Profil, kalendar i rezervacije pojavit će se ovdje u sljedećim fazama izrade.",
+    "signOut": "Odjava"
+  },
+  "footer": { "adultsOnly": "Degustacije su samo za goste starije od 18 godina.", "rights": "Cellar Hop Croatia" }
+}

@@ -1,0 +1,29 @@
+import { createServerClient } from "@supabase/ssr";
+import { NextResponse, type NextRequest } from "next/server";
+
+/** Refreshes the Supabase auth cookie on every request that passes the proxy. */
+export async function updateSession(request: NextRequest, response: NextResponse) {
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
+  if (!url || !key) return response; // Supabase not configured yet (local preview).
+
+  let res = response;
+  const supabase = createServerClient(url, key, {
+    cookies: {
+      getAll() {
+        return request.cookies.getAll();
+      },
+      setAll(cookiesToSet) {
+        cookiesToSet.forEach(({ name, value }) => request.cookies.set(name, value));
+        res = NextResponse.next({ request });
+        cookiesToSet.forEach(({ name, value, options }) =>
+          res.cookies.set(name, value, options),
+        );
+      },
+    },
+  });
+
+  // Do not remove: this call refreshes an expired session.
+  await supabase.auth.getClaims();
+  return res;
+}
