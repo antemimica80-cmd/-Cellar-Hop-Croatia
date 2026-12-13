@@ -10,8 +10,12 @@ Platforma za rezervaciju i plaćanje degustacija u hrvatskim vinarijama. Specifi
 Bez Supabase podataka stranica se otvara, a prijava javlja da nije postavljena.
 
 ## Postavljanje Supabasea (jednom)
-1. Novi projekt u EU regiji (Frankfurt).
-2. SQL Editor: pokreni redom sve datoteke iz `supabase/migrations/`, zatim `supabase/seed.sql`.
+1. Projekt postoji: `woqqschvwssunlzzdmzn`, regija West EU (Irska).
+2. Migracije (i početni podaci: regije, mjesta, sorte) idu automatski kroz GitHub Action
+   `.github/workflows/supabase-migrations.yml` kad nova datoteka iz `supabase/migrations/` stigne na main.
+   Treba mu dvije tajne u GitHubu (Settings → Secrets and variables → Actions):
+   `SUPABASE_ACCESS_TOKEN` (supabase.com/dashboard/account/tokens) i `SUPABASE_DB_PASSWORD` (lozinka baze).
+   Ručno pokretanje: Actions → Supabase migrations → Run workflow.
 3. Authentication → URL Configuration: Site URL = adresa stranice, Redirect URLs dodaj `https://TVOJA-ADRESA/auth/confirm` i `http://localhost:3000/auth/confirm`.
 4. Authentication → Users → Invite user: pozovi sebe e-mailom. Samopotpisivanje je isključeno.
 5. Postavi se za administratora u SQL Editoru:
