@@ -51,6 +51,22 @@ export function ExperienceForm({
         <Check name="food_included" label="Uključena hrana" defaultChecked={exp?.food_included} />
       </Section>
 
+      <Section title="Što je uključeno">
+        <p className="text-sm text-muted">
+          Američki gosti prije rezervacije žele točno znati što dobivaju. Jedna stavka po retku, npr. &quot;5 vina iz vlastitih vinograda&quot;.
+        </p>
+        <Field label="Uključeno, engleski"><Area name="includes_en" defaultValue={v("includes_en")} /></Field>
+        <Field label="Uključeno, njemački"><Area name="includes_de" defaultValue={v("includes_de")} /></Field>
+        <Field label="Uključeno, hrvatski"><Area name="includes_hr" defaultValue={v("includes_hr")} /></Field>
+        <Check name="private_available" label="Moguća privatna degustacija samo za jednu grupu" defaultChecked={exp?.private_available} />
+        <Check name="transfer_available" label="Možemo organizirati prijevoz" defaultChecked={exp?.transfer_available} />
+        <Field label="Prijevoz, engleski" hint="Odakle i po kojoj cijeni, npr. &quot;Pickup from Hvar Town harbor, €15 per person&quot;.">
+          <Text name="transfer_note_en" defaultValue={v("transfer_note_en")} />
+        </Field>
+        <Field label="Prijevoz, njemački"><Text name="transfer_note_de" defaultValue={v("transfer_note_de")} /></Field>
+        <Field label="Prijevoz, hrvatski"><Text name="transfer_note_hr" defaultValue={v("transfer_note_hr")} /></Field>
+      </Section>
+
       <Section title="Način rezervacije">
         <Field label="Kako gost rezervira">
           <Select name="booking_mode" defaultValue={v("booking_mode", "request")}>

@@ -69,6 +69,9 @@ export async function updateProfile(fd: FormData) {
       story_hr: str(fd, "story_hr"),
       story_en: str(fd, "story_en"),
       story_de: str(fd, "story_de"),
+      getting_there_en: str(fd, "getting_there_en"),
+      getting_there_de: str(fd, "getting_there_de"),
+      getting_there_hr: str(fd, "getting_there_hr"),
       founded_year: num(fd, "founded_year"),
       wheelchair_access: bool(fd, "wheelchair_access"),
       free_parking: bool(fd, "free_parking"),
@@ -163,6 +166,14 @@ export async function saveExperience(fd: FormData) {
     booking_mode: String(fd.get("booking_mode") ?? "request"),
     instant_after_days: num(fd, "instant_after_days") ?? 2,
     is_active: bool(fd, "is_active"),
+    includes_en: str(fd, "includes_en"),
+    includes_de: str(fd, "includes_de"),
+    includes_hr: str(fd, "includes_hr"),
+    private_available: bool(fd, "private_available"),
+    transfer_available: bool(fd, "transfer_available"),
+    transfer_note_en: str(fd, "transfer_note_en"),
+    transfer_note_de: str(fd, "transfer_note_de"),
+    transfer_note_hr: str(fd, "transfer_note_hr"),
   };
   const id = expId ?? randomUUID();
   const { error } = expId

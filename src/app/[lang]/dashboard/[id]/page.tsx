@@ -95,6 +95,16 @@ export default async function ProfilePage({ params, searchParams }: PageProps<"/
           </Field>
         </Section>
 
+        <Section title="Kako doći (javno)">
+          <p className="text-sm text-muted">
+            Općenite upute koje gost vidi prije rezervacije: selo, vrijeme vožnje iz Dubrovnika ili Splita, trajekt, taksi.
+            Točnu adresu ovdje ne pišite, ona ide samo u vaučer.
+          </p>
+          <Field label="Engleski"><Area name="getting_there_en" defaultValue={w.getting_there_en ?? ""} /></Field>
+          <Field label="Njemački"><Area name="getting_there_de" defaultValue={w.getting_there_de ?? ""} /></Field>
+          <Field label="Hrvatski"><Area name="getting_there_hr" defaultValue={w.getting_there_hr ?? ""} /></Field>
+        </Section>
+
         <Section title="Popularna mjesta u blizini">
           <p className="text-sm text-muted">Strani gosti traže po poznatim mjestima. Označite ona do kojih gosti lako dolaze.</p>
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
