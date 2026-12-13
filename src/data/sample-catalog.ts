@@ -2,8 +2,9 @@ import type { Catalog, Experience, Location, PopularPlace, Grape, Winery } from 
 
 // Preview data, used only when Supabase is not configured (local preview, GitHub Pages).
 // Locations, popular places and grapes mirror supabase/seed.sql; keep them in sync.
-// Wineries marked "Demo" are fictional. Vicelić offers follow its public listings;
-// durations, inclusions and directions are placeholders until the winery confirms them.
+// Wineries marked "Demo" are fictional and use stock vineyard photos from Ante's archive.
+// Vicelić tastings, prices, wines and directions follow the winery's own website;
+// group sizes, languages and hours are not published there and are placeholders.
 
 const L = (en: string, de: string, hr: string) => ({ en, de, hr });
 
@@ -91,6 +92,17 @@ const base = {
   gettingThere: null,
 } satisfies Partial<Winery>;
 
+// Photos are served from /public; prefix the base path for the GitHub Pages export.
+const img = `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/images`;
+
+// Vicelić wines poured in both tastings (from the winery's own website).
+const vicelicWines: Experience["wines"] = [
+  { name: "Opolo Rosé", vintage: 2024, color: "rose", grapeSlugs: ["plavac-mali"] },
+  { name: "Plavac Mali", vintage: 2020, color: "red", grapeSlugs: ["plavac-mali"] },
+  { name: "Dingač", vintage: 2020, color: "red", grapeSlugs: ["plavac-mali"] },
+  { name: "Archive Dingač Selection", vintage: 2018, color: "red", grapeSlugs: ["plavac-mali"] },
+];
+
 const wineries: Winery[] = [
   {
     ...base,
@@ -99,50 +111,69 @@ const wineries: Winery[] = [
     name: "Vinarija Vicelić",
     regionSlug: "juzna-dalmacija",
     locationSlugs: ["juzna-dalmacija", "peljesac", "potomje"],
-    locationName: L("Potomje, Pelješac", "Potomje, Pelješac", "Potomje, Pelješac"),
-    approxLat: 42.93,
-    approxLng: 17.33,
+    locationName: L("Dingač, Pelješac", "Dingač, Pelješac", "Dingač, Pelješac"),
+    // Grand Vineyard Dingač, where tastings take place (the winery itself is in Pijavičino).
+    approxLat: 42.917,
+    approxLng: 17.377,
     story: L(
-      "A family winery in Potomje on the Pelješac peninsula, working the steep Dingač slopes above the sea where Plavac mali ripens in full sun.",
-      "Ein Familienweingut in Potomje auf der Halbinsel Pelješac. Es bewirtschaftet die steilen Dingač-Hänge über dem Meer, wo der Plavac mali in voller Sonne reift.",
-      "Obiteljska vinarija u Potomju na Pelješcu, s vinogradima na strmim padinama Dingača iznad mora, gdje Plavac mali dozrijeva na punom suncu.",
+      "A family winery from Pijavičino on the Pelješac peninsula. Tastings are held in the family's own vineyard on the steep Dingač slopes above the Adriatic, always private and hosted by the winemaker.",
+      "Ein Familienweingut aus Pijavičino auf der Halbinsel Pelješac. Die Weinproben finden im eigenen Weinberg an den steilen Dingač-Hängen über der Adria statt, immer privat und mit dem Winzer selbst.",
+      "Obiteljska vinarija iz Pijavičina na Pelješcu. Degustacije se održavaju u obiteljskom vinogradu na strmim padinama Dingača iznad Jadrana, uvijek privatno i uz samog vinara.",
     ),
     gettingThere: L(
-      "In the village of Potomje, in the middle of the Pelješac peninsula. Easiest by car or taxi; from Dubrovnik allow about 1 hour 45 minutes each way. We can help you arrange a driver.",
-      "Im Dorf Potomje, mitten auf der Halbinsel Pelješac. Am einfachsten mit dem Auto oder Taxi; ab Dubrovnik etwa 1 Stunde 45 Minuten pro Strecke. Wir helfen gern bei der Organisation eines Fahrers.",
-      "U selu Potomje, u sredini Pelješca. Najlakše automobilom ili taksijem; iz Dubrovnika oko 1 h 45 min u jednom smjeru. Možemo pomoći oko prijevoza.",
+      "The tasting takes place in the Grand Vineyard Dingač, not at the winery in Pijavičino. By car about 1 h 15 min from Dubrovnik and about 2 h from Split. Arrival by private helicopter can be arranged in advance.",
+      "Die Weinprobe findet im Grand Vineyard Dingač statt, nicht im Weingut in Pijavičino. Mit dem Auto etwa 1 Std. 15 Min. ab Dubrovnik und etwa 2 Std. ab Split. Anreise per Privathubschrauber nach vorheriger Absprache möglich.",
+      "Degustacija je u vinogradu Grand Vineyard Dingač, ne u vinariji u Pijavičinu. Automobilom oko 1 h 15 min iz Dubrovnika i oko 2 h iz Splita. Dolazak privatnim helikopterom moguće je dogovoriti unaprijed.",
     ),
+    photos: [
+      { url: `${img}/vicelic/vines-sea-evening.jpg`, alt: "Vines on the Dingač slopes above the sea at sunset", isCover: true },
+      { url: `${img}/vicelic/winemaker-dingac.jpg`, alt: "The winemaker raising a glass of Dingač in the vineyard", isCover: false },
+      { url: `${img}/vicelic/terrace-glass.jpg`, alt: "A glass of red wine on the vineyard terrace above the sea", isCover: false },
+      { url: `${img}/vicelic/dingac-slopes.jpg`, alt: "Dingač vineyards running down to the Adriatic", isCover: false },
+      { url: `${img}/vicelic/dingac-autumn.jpg`, alt: "Dingač vines in autumn colors", isCover: false },
+    ],
     popularPlaceSlugs: ["korcula", "dubrovnik", "makarska"],
     grapeSlugs: ["plavac-mali"],
     experiences: [
       exp({
-        slug: "grand-vineyard-dingac-tasting",
-        title: L("Grand Vineyard Dingač Tasting", "Grand Vineyard Dingač Weinprobe", "Degustacija Grand Vineyard Dingač"),
-        priceCents: 8000,
-        durationMinutes: 90,
-        bookingMode: "request",
-        privateAvailable: true,
-        includes: L(
-          "Guided tasting with the family in the cellar\nWines from the Dingač slopes, including Plavac Mali\nThe story of Dingač, one of the first protected wine areas in Croatia",
-          "Geführte Weinprobe mit der Familie im Keller\nWeine von den Dingač-Hängen, darunter Plavac Mali\nDie Geschichte von Dingač, einer der ersten geschützten Weinlagen Kroatiens",
-          "Vođena degustacija s obitelji u podrumu\nVina s padina Dingača, uključujući Plavac mali\nPriča o Dingaču, jednom od prvih zaštićenih vinogorja u Hrvatskoj",
+        slug: "vineyard-tasting",
+        title: L("The Vineyard Tasting", "Die Weinberg-Verkostung", "Degustacija u vinogradu"),
+        description: L(
+          "Four wines and olive oil, each with a bite from Pelješac. A private tasting with the winemaker, who presents how the family makes its wine and its story through the generations.",
+          "Vier Weine und Olivenöl, jeweils mit einem Happen von Pelješac. Eine private Verkostung mit dem Winzer, der erzählt, wie die Familie ihren Wein macht und wie ihre Geschichte über Generationen verlief.",
+          "Četiri vina i maslinovo ulje, svako uz zalogaj s Pelješca. Privatna degustacija uz vinara koji predstavlja kako obitelj radi vino i njezinu priču kroz generacije.",
         ),
-        wines: [{ name: "Dingač", vintage: null, color: "red", grapeSlugs: ["plavac-mali"] }],
-      }),
-      exp({
-        slug: "dingac-wine-and-lunch",
-        title: L("Dingač Wine & Lunch", "Dingač Wein & Mittagessen", "Dingač vino i ručak"),
-        priceCents: 15000,
-        durationMinutes: 180,
+        priceCents: 7000,
+        durationMinutes: 90,
         foodIncluded: true,
         bookingMode: "request",
         privateAvailable: true,
         includes: L(
-          "Tasting of Dingač wines with the family\nHome-style Dalmatian lunch\nWater and coffee",
-          "Verkostung der Dingač-Weine mit der Familie\nDalmatinisches Mittagessen nach Hausart\nWasser und Kaffee",
-          "Degustacija vina Dingač s obitelji\nDomaći dalmatinski ručak\nVoda i kava",
+          "Vicelić extra virgin olive oil with bread\nOpolo Rosé 2024 with anchovies and olives\nPlavac Mali 2020 with pancetta\nDingač 2020 with hard cheese\nArchive Dingač Selection 2018 with dark chocolate\nChildren free, with grape juice",
+          "Natives Olivenöl extra von Vicelić mit Brot\nOpolo Rosé 2024 mit Sardellen und Oliven\nPlavac Mali 2020 mit Pancetta\nDingač 2020 mit Hartkäse\nArchiv Dingač Selection 2018 mit dunkler Schokolade\nKinder kostenlos, mit Traubensaft",
+          "Vicelić ekstra djevičansko maslinovo ulje s kruhom\nOpolo Rosé 2024 uz inćune i masline\nPlavac Mali 2020 uz pancetu\nDingač 2020 uz tvrdi sir\nArhivska selekcija Dingač 2018 uz crnu čokoladu\nDjeca besplatno, uz sok od grožđa",
         ),
-        wines: [{ name: "Dingač", vintage: null, color: "red", grapeSlugs: ["plavac-mali"] }],
+        wines: vicelicWines,
+      }),
+      exp({
+        slug: "vineyard-table",
+        title: L("The Vineyard Table", "Die Tafel im Weinberg", "Stol u vinogradu"),
+        description: L(
+          "An intimate private lunch or dinner among the vines: four wines, each paired with a dish from the Adriatic and Dalmatia.",
+          "Ein privates Mittag- oder Abendessen zwischen den Reben: vier Weine, jeder mit einem Gericht von der Adria und aus Dalmatien.",
+          "Intimni privatni ručak ili večera među trsovima: četiri vina, svako uz jelo s Jadrana i iz Dalmacije.",
+        ),
+        priceCents: 15000,
+        durationMinutes: 120,
+        foodIncluded: true,
+        bookingMode: "request",
+        privateAvailable: true,
+        includes: L(
+          "Vicelić extra virgin olive oil with bread\nOpolo Rosé 2024 with wild oysters\nPlavac Mali 2020 with Dalmatian sea bass sashimi\nDingač 2020 with beef carpaccio\nArchive Dingač Selection 2018 with bottarga\nDietary needs can be accommodated",
+          "Natives Olivenöl extra von Vicelić mit Brot\nOpolo Rosé 2024 mit wilden Austern\nPlavac Mali 2020 mit dalmatinischem Wolfsbarsch-Sashimi\nDingač 2020 mit Rindercarpaccio\nArchiv Dingač Selection 2018 mit Bottarga\nRücksicht auf Ernährungswünsche möglich",
+          "Vicelić ekstra djevičansko maslinovo ulje s kruhom\nOpolo Rosé 2024 uz divlje kamenice\nPlavac Mali 2020 uz sashimi od dalmatinskog brancina\nDingač 2020 uz goveđi carpaccio\nArhivska selekcija Dingač 2018 uz butargu\nMoguće prilagoditi prehrambenim potrebama",
+        ),
+        wines: vicelicWines,
       }),
     ],
   },
@@ -150,6 +181,7 @@ const wineries: Winery[] = [
     ...base,
     slug: "demo-kamenjak-estate",
     name: "Demo: Kamenjak Estate",
+    photos: [{ url: `${img}/demo/vineyard-rows.jpg`, alt: "Vineyard rows under a blue sky", isCover: true }],
     regionSlug: "istra",
     locationSlugs: ["istra"],
     locationName: L("Inland Istria", "Inneristrien", "Unutrašnja Istra"),
@@ -198,6 +230,7 @@ const wineries: Winery[] = [
     ...base,
     slug: "demo-hvar-terraces",
     name: "Demo: Hvar Terraces",
+    photos: [{ url: `${img}/demo/red-grapes.jpg`, alt: "Ripe red grapes between rows of vines", isCover: true }],
     regionSlug: "srednja-dalmacija",
     locationSlugs: ["srednja-dalmacija"],
     locationName: L("Hvar island", "Insel Hvar", "Otok Hvar"),
@@ -238,6 +271,7 @@ const wineries: Winery[] = [
     ...base,
     slug: "demo-plesivica-hills",
     name: "Demo: Plešivica Hills",
+    photos: [{ url: `${img}/demo/vintner-straw-hat.jpg`, alt: "A vintner in a straw hat looking over the vineyard", isCover: true }],
     regionSlug: "plesivica-zagorje",
     locationSlugs: ["plesivica-zagorje"],
     locationName: L("Plešivica, near Zagreb", "Plešivica, bei Zagreb", "Plešivica, kraj Zagreba"),
@@ -268,6 +302,7 @@ const wineries: Winery[] = [
     ...base,
     slug: "demo-danube-cellars",
     name: "Demo: Danube Cellars",
+    photos: [{ url: `${img}/demo/white-grapes.jpg`, alt: "Golden white grapes on an old vine", isCover: true }],
     regionSlug: "slavonija-podunavlje",
     locationSlugs: ["slavonija-podunavlje"],
     locationName: L("Ilok area", "Gegend um Ilok", "Okolica Iloka"),

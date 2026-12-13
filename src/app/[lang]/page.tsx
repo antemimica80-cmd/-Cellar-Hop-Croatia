@@ -89,12 +89,12 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         <div className="relative h-[52svh] overflow-hidden md:order-2 md:h-auto">
           {/* eslint-disable-next-line @next/next/no-img-element -- static export has no image optimizer */}
           <img
-            src={`${base}/images/hero-vineyards-sea.jpg`}
+            src={`${base}/images/cover-dingac-glass.jpg`}
             alt=""
             fetchPriority="high"
-            className="absolute inset-0 h-full w-full object-cover object-[30%_40%]"
+            className="absolute inset-0 h-full w-full object-cover object-[48%_56%]"
           />
-          <div className="absolute inset-0 bg-[#28120e]/25" />
+          <div className="absolute inset-0 bg-[#28120e]/10" />
           <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-cellar md:hidden" />
           <div className="pointer-events-none absolute inset-[22px] hidden border border-gold-light/55 md:block" />
         </div>
