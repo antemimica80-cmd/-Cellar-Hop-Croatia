@@ -282,7 +282,26 @@
         "too_many": "U zadnjih sat vremena poslali ste više upita. Pokušajte kasnije.",
         "generic": "Nešto nije u redu. Pokušajte ponovno."
       }
-    }
+    },
+    "newOnCellarHop": "Novo na Cellar Hopu",
+    "wellReviewed": "Dobro ocijenjeno",
+    "ratingLabel": "Ocjena",
+    "reviewsLabel": "Recenzije",
+    "tastingsAvailable": "{n} degustacije dostupne",
+    "tastingOne": "1 degustacija dostupna",
+    "wineTypes": "Vrste vina",
+    "grapeVarieties": "Sorte grožđa",
+    "verifiedHost": "Domaćin je obitelj",
+    "showAll": "Sve fotografije",
+    "tabs": {
+      "about": "O vinariji",
+      "tastings": "Degustacije",
+      "book": "Rezerviraj",
+      "location": "Lokacija",
+      "reviews": "Recenzije"
+    },
+    "priceRange": "Degustacije {a}–{b}",
+    "writeReview": "Bili ste ovdje? Recenziju možete ostaviti nakon rezervacije."
   },
   "languageNames": {
     "en": "engleski",

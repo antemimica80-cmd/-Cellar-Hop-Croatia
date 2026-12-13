@@ -13,7 +13,11 @@ export default async function PhotosPage({ params, searchParams }: PageProps<"/[
     .eq("winery_id", id)
     .order("is_cover", { ascending: false })
     .order("sort_order");
-  const url = (path: string) => s.supabase.storage.from("winery-photos").getPublicUrl(path).data.publicUrl;
+  // A path starting with "/" is a photo shipped with the site (public/), not an upload.
+  const url = (path: string) =>
+    path.startsWith("/")
+      ? `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${path}`
+      : s.supabase.storage.from("winery-photos").getPublicUrl(path).data.publicUrl;
   const hidden = (
     <>
       <input type="hidden" name="lang" value={lang} />

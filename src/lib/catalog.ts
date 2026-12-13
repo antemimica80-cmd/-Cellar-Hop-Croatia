@@ -78,7 +78,11 @@ export const getCatalog = cache(async (): Promise<Catalog> => {
   const grapeRows = grapeRes.data as any[];
   const grapeSlug = new Map(grapeRows.map((g) => [g.id, g.slug]));
   const grapes: Grape[] = grapeRows.map((g) => ({ slug: g.slug, name: g.name, color: g.color }));
-  const photoUrl = (path: string) => `${url}/storage/v1/object/public/winery-photos/${path}`;
+  // Uploaded photos live in Storage; a path starting with "/" is a file shipped with the site (public/).
+  const photoUrl = (path: string) =>
+    path.startsWith("/")
+      ? `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${path}`
+      : `${url}/storage/v1/object/public/winery-photos/${path}`;
 
   const wineries: Winery[] = (wineryRes.data as any[])
     .map((w): Winery => {
