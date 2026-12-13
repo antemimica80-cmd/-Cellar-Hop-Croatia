@@ -192,7 +192,16 @@
     ],
     "checkAvailability": "Provjeri termine",
     "payNote": "Plaćate u eurima.",
-    "aboutGrapes": "Sorte, jednostavno objašnjeno"
+    "aboutGrapes": "Sorte, jednostavno objašnjeno",
+    "availability": {
+      "title": "Odaberite datum",
+      "guests": "Gosti",
+      "noDates": "Sljedeća tri tjedna nema slobodnih termina. Pošaljite upit vinariji i predložit će vam termin.",
+      "times": "Slobodni termini",
+      "left": "još {n}",
+      "selected": "{when}, {n} gostiju",
+      "localTime": "Vrijeme je po hrvatskom lokalnom vremenu."
+    }
   },
   "languageNames": {
     "en": "engleski",

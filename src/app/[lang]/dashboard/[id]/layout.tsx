@@ -9,6 +9,7 @@ export default async function WineryDashboardLayout({ children, params }: Layout
   const tabs = [
     [base, "Profil"],
     [`${base}/experiences`, "Degustacije"],
+    [`${base}/availability`, "Termini"],
     [`${base}/wines`, "Vina"],
     [`${base}/photos`, "Fotografije"],
     ...(s.isAdmin ? [[`${base}/access`, "Pristup i provizija"]] : []),

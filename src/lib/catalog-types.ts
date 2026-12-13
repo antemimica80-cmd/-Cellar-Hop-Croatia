@@ -1,6 +1,8 @@
 // Plain data shapes shared by server pages and client components.
 // They mirror the Supabase tables in supabase/migrations, flattened for the UI.
 
+import type { Schedule } from "./availability";
+
 export type Lang = "en" | "de" | "hr";
 export type Localized = { en: string; de?: string | null; hr?: string | null };
 export type WineColor = "white" | "rose" | "red" | "orange" | "sparkling" | "dessert";
@@ -42,6 +44,8 @@ export type Experience = {
   privateAvailable: boolean;
   transferAvailable: boolean;
   transferNote: Localized | null;
+  /** Weekly hours, closed days and places already taken; availableSlots() turns it into start times. */
+  schedule: Schedule;
 };
 
 export type Winery = {

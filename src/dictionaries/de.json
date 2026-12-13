@@ -192,7 +192,16 @@
     ],
     "checkAvailability": "Verfügbarkeit prüfen",
     "payNote": "Sie zahlen in Euro.",
-    "aboutGrapes": "Die Rebsorten, einfach erklärt"
+    "aboutGrapes": "Die Rebsorten, einfach erklärt",
+    "availability": {
+      "title": "Datum wählen",
+      "guests": "Gäste",
+      "noDates": "In den nächsten drei Wochen sind keine Termine frei. Senden Sie dem Weingut eine Anfrage, es schlägt Ihnen einen Termin vor.",
+      "times": "Freie Uhrzeiten",
+      "left": "noch {n}",
+      "selected": "{when} für {n} Gäste",
+      "localTime": "Alle Zeiten in kroatischer Ortszeit."
+    }
   },
   "languageNames": {
     "en": "Englisch",
