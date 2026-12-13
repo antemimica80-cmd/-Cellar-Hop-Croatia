@@ -1,4 +1,5 @@
 import "server-only";
+import type { Dictionary } from "@/lib/i18n-types";
 
 export const locales = ["en", "de", "hr"] as const;
 export type Locale = (typeof locales)[number];
@@ -10,7 +11,7 @@ const dictionaries = {
   hr: () => import("@/dictionaries/hr.json").then((m) => m.default),
 };
 
-export type Dictionary = Awaited<ReturnType<(typeof dictionaries)["en"]>>;
+export type { Dictionary };
 
 export const hasLocale = (value: string): value is Locale =>
   (locales as readonly string[]).includes(value);

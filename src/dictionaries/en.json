@@ -3,18 +3,41 @@
     "title": "Cellar Hop Croatia – book wine tastings at Croatian wineries",
     "description": "Find a winery, pick a time and pay online. Wine tastings from Istria to Pelješac, hosted by the winemakers themselves."
   },
-  "nav": { "wineries": "Wineries", "howItWorks": "How it works", "forWineries": "For wineries", "login": "Winery login" },
+  "nav": {
+    "wineries": "Wineries",
+    "howItWorks": "How it works",
+    "forWineries": "For wineries",
+    "login": "Winery login"
+  },
   "home": {
     "title": "Book a tasting at Croatia's wineries",
     "subtitle": "From Istria to Pelješac: choose a winery, pick a time and pay online. The winemaker will be expecting you.",
-    "search": { "region": "Region", "anyRegion": "All of Croatia", "date": "Date", "guests": "Guests", "submit": "Search" },
+    "search": {
+      "region": "Region",
+      "anyRegion": "All of Croatia",
+      "date": "Date",
+      "guests": "Guests",
+      "submit": "Search"
+    },
     "comingSoon": "Bookings open in April 2027. The first wineries are joining now.",
     "stepsTitle": "How it works",
     "steps": [
-      { "title": "Find your tasting", "text": "Search by region, grape variety or the town you are staying in." },
-      { "title": "Book or ask", "text": "Book instantly, or send one request to several wineries and take the first yes." },
-      { "title": "Pay securely", "text": "Pay by card. Free cancellation up to 48 hours before your tasting." },
-      { "title": "Meet the winemaker", "text": "Get the address and directions in your voucher, then rate your visit." }
+      {
+        "title": "Find your tasting",
+        "text": "Search by region, grape variety or the town you are staying in."
+      },
+      {
+        "title": "Book or ask",
+        "text": "Book instantly, or send one request to several wineries and take the first yes."
+      },
+      {
+        "title": "Pay securely",
+        "text": "Pay by card. Free cancellation up to 48 hours before your tasting."
+      },
+      {
+        "title": "Meet the winemaker",
+        "text": "Get the address and directions in your voucher, then rate your visit."
+      }
     ]
   },
   "forWineries": {
@@ -37,5 +60,96 @@
     "comingSoon": "Your profile, calendar and bookings will appear here in the next build phases.",
     "signOut": "Sign out"
   },
-  "footer": { "adultsOnly": "Wine tastings are for guests aged 18 and over.", "rights": "Cellar Hop Croatia" }
+  "footer": {
+    "adultsOnly": "Wine tastings are for guests aged 18 and over.",
+    "rights": "Cellar Hop Croatia"
+  },
+  "catalog": {
+    "title": "Wineries you can visit",
+    "count": "{n} wineries",
+    "sampleNotice": "Preview with sample listings. Wineries marked Demo are fictional.",
+    "filters": {
+      "title": "Filters",
+      "region": "Region",
+      "anyRegion": "All of Croatia",
+      "place": "Near",
+      "anyPlace": "Anywhere",
+      "radius": "Within",
+      "grape": "Grape variety",
+      "anyGrape": "Any variety",
+      "guests": "Guests",
+      "food": "Food included",
+      "wheelchair": "Wheelchair access",
+      "language": "Tasting language",
+      "anyLanguage": "Any language",
+      "reset": "Clear filters",
+      "show": "Show results"
+    },
+    "sort": {
+      "label": "Sort",
+      "recommended": "Recommended",
+      "priceLow": "Price: low to high",
+      "priceHigh": "Price: high to low",
+      "rating": "Rating"
+    },
+    "empty": "No winery matches these filters yet. Try a wider area or fewer filters.",
+    "card": {
+      "from": "from",
+      "perPerson": "per person",
+      "minutes": "{n} min",
+      "food": "Food included",
+      "newListing": "New",
+      "responds": "Usually replies within {t}",
+      "km": "{n} km"
+    },
+    "browseBy": {
+      "regions": "Wine regions",
+      "grapes": "Grape varieties",
+      "places": "Popular places"
+    },
+    "colors": {
+      "white": "White",
+      "rose": "Rosé",
+      "red": "Red",
+      "orange": "Orange",
+      "sparkling": "Sparkling",
+      "dessert": "Dessert"
+    },
+    "map": "Map"
+  },
+  "winery": {
+    "about": "About the winery",
+    "experiences": "Tastings",
+    "wines": "Wines poured",
+    "languages": "Languages",
+    "guests": "{min}–{max} guests",
+    "duration": "{n} min",
+    "foodIncluded": "Food included",
+    "bookingMode": {
+      "instant": "Instant booking",
+      "request": "Booking on request",
+      "hybrid": "Instant booking from {n} days ahead"
+    },
+    "facilities": {
+      "title": "Good to know",
+      "wheelchair": "Wheelchair access",
+      "parking": "Free parking",
+      "shop": "Wine shop"
+    },
+    "responseTime": "Average reply time: {t}",
+    "exactAddress": "The exact address and directions are in your booking voucher.",
+    "book": "Book",
+    "bookingsOpen": "Bookings open in April 2027",
+    "backToList": "All wineries",
+    "noReviews": "No reviews yet",
+    "reviews": "{n} reviews",
+    "founded": "Founded {y}"
+  },
+  "languageNames": {
+    "en": "English",
+    "de": "German",
+    "hr": "Croatian",
+    "it": "Italian",
+    "fr": "French"
+  }
 }

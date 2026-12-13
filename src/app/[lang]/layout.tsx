@@ -41,9 +41,10 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
               Cellar Hop <span className="text-pink-200">Croatia</span>
             </Link>
             <nav className="flex items-center gap-5 text-sm text-pink-50">
-              <Link href={`/${lang}#how`} className="hidden sm:inline">{dict.nav.howItWorks}</Link>
-              <Link href={`/${lang}#wineries`} className="hidden sm:inline">{dict.nav.forWineries}</Link>
-              <Link href={`/${lang}/login`}>{dict.nav.login}</Link>
+              <Link href={`/${lang}/wineries`}>{dict.nav.wineries}</Link>
+              <Link href={`/${lang}#how`} className="hidden md:inline">{dict.nav.howItWorks}</Link>
+              <Link href={`/${lang}#wineries`} className="hidden md:inline">{dict.nav.forWineries}</Link>
+              <Link href={`/${lang}/login`} className="hidden sm:inline">{dict.nav.login}</Link>
               <span className="flex gap-2" aria-label="Language">
                 {locales.map((l) => (
                   <Link
