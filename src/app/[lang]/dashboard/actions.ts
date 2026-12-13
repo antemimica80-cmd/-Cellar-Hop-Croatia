@@ -3,6 +3,8 @@
 import { randomUUID } from "node:crypto";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
+import { capacityAt, toRule, zonedToUtc } from "@/lib/availability";
+import { filterContact } from "@/lib/contact-filter";
 import { slugify } from "@/lib/dashboard";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { createClient } from "@/lib/supabase/server";
@@ -399,4 +401,86 @@ export async function deleteBlockedDate(fd: FormData) {
   const { error } = await supabase.from("blocked_dates").delete().eq("id", Number(fd.get("blocked_id")));
   fail(fd, `/${wineryId}/availability`, error);
   done(fd, `/${wineryId}/availability`, "deleted");
+}
+
+// ---------------------------------------------------------------------------
+// Guest requests (inquiries)
+// ---------------------------------------------------------------------------
+
+/**
+ * The winery confirms, declines or suggests another time. The select runs with the
+ * user's session, so RLS proves the caller belongs to the winery; writes then use the
+ * service key because guests' rows are not writable from the browser.
+ */
+export async function respondInquiry(fd: FormData) {
+  const { supabase } = await session();
+  const wineryId = String(fd.get("winery_id"));
+  const back = `/${wineryId}/inquiries`;
+  const choice = str(fd, "choice");
+  const { data: q } = await supabase
+    .from("inquiries")
+    .select(
+      "id, group_id, status, requested_start, guests, expires_at, first_response_at, experience_id, experiences ( max_guests, availability_rules ( weekday, start_time, end_time, slot_every_minutes, capacity, valid_from, valid_to ) )",
+    )
+    .eq("id", String(fd.get("inquiry_id")))
+    .eq("winery_id", wineryId)
+    .maybeSingle();
+  if (!q) return fail(fd, back, { message: "Upit nije pronađen." });
+  if (q.status !== "new" && q.status !== "answered") return fail(fd, back, { message: "Ovaj upit je već zatvoren." });
+  if (q.status === "new" && new Date(q.expires_at).getTime() < Date.now()) {
+    return fail(fd, back, { message: "Rok za odgovor je istekao. Gost je obaviješten da termin nije potvrđen." });
+  }
+
+  const db = createAdminClient();
+  const now = new Date().toISOString();
+  const update: Record<string, unknown> = { first_response_at: q.first_response_at ?? now };
+
+  if (choice === "accept") {
+    if (q.status !== "new") return fail(fd, back, { message: "Predložili ste drugi termin, čeka se odgovor gosta." });
+    // Claim the request first, so a double click can't take places twice.
+    const { data: claimed } = await db.from("inquiries").update({ ...update, status: "accepted" }).eq("id", q.id).eq("status", "new").select("id");
+    if (!claimed?.length) return fail(fd, back, { message: "Ovaj upit je već obrađen." });
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- untyped embed
+    const x = (q as any).experiences;
+    const capacity = capacityAt((x?.availability_rules ?? []).map(toRule), q.requested_start, Math.max(x?.max_guests ?? 0, q.guests));
+    const { data: ok } = await db.rpc("reserve_places", {
+      p_experience: q.experience_id,
+      p_starts: q.requested_start,
+      p_capacity: capacity,
+      p_guests: q.guests,
+    });
+    if (!ok) {
+      await db.from("inquiries").update({ status: "new" }).eq("id", q.id);
+      return fail(fd, back, { message: "Termin je popunjen. Predložite gostu drugi termin." });
+    }
+    update.status = "accepted";
+  } else if (choice === "decline") {
+    update.status = "declined";
+  } else if (choice === "propose") {
+    const date = str(fd, "date");
+    const time = str(fd, "time");
+    if (!date || !time || !/^\d{4}-\d{2}-\d{2}$/.test(date) || !TIME.test(time)) {
+      return fail(fd, back, { message: "Upišite datum i vrijeme novog termina." });
+    }
+    const offered = zonedToUtc(date, time);
+    if (offered.getTime() < Date.now() + 3600_000) return fail(fd, back, { message: "Novi termin mora biti u budućnosti." });
+    update.status = "answered";
+    update.offered_start = offered.toISOString();
+  } else {
+    return fail(fd, back, { message: "Odaberite odgovor." });
+  }
+
+  if (update.status !== "accepted") {
+    const { error } = await db.from("inquiries").update(update).eq("id", q.id);
+    fail(fd, back, error);
+  } else {
+    // A request sent to several wineries: the first confirmation wins, the others close.
+    await db.from("inquiries").update({ status: "closed" }).eq("group_id", q.group_id).neq("id", q.id).in("status", ["new", "answered"]);
+  }
+  const note = str(fd, "message");
+  if (note) {
+    const clean = filterContact(note.slice(0, 2000));
+    await db.from("messages").insert({ inquiry_id: q.id, sender: "winery", body: clean.text, was_filtered: clean.filtered });
+  }
+  done(fd, back, choice === "accept" ? "accepted" : "sent");
 }

@@ -168,7 +168,7 @@
     "responseTime": "Prosječno vrijeme odgovora: {t}",
     "exactAddress": "Točna adresa i upute nalaze se u vaučeru nakon rezervacije.",
     "book": "Rezerviraj",
-    "bookingsOpen": "Rezervacije od travnja 2027.",
+    "bookingsOpen": "Bez plaćanja sada. Vinarija odgovara unutar 24 sata.",
     "backToList": "Sve vinarije",
     "noReviews": "Još nema recenzija",
     "reviews": "Recenzija: {n}",
@@ -201,6 +201,36 @@
       "left": "još {n}",
       "selected": "{when}, {n} gostiju",
       "localTime": "Vrijeme je po hrvatskom lokalnom vremenu."
+    },
+    "request": {
+      "cta": "Zatraži ovaj termin",
+      "ctaNoSchedule": "Zatraži ovaj datum",
+      "titleNoSchedule": "Zatraži datum",
+      "noScheduleIntro": "Ova vinarija osobno potvrđuje svaki posjet. Predložite datum i vrijeme, a vinarija će odgovoriti ili ponuditi drugi termin.",
+      "date": "Datum",
+      "time": "Vrijeme",
+      "name": "Vaše ime",
+      "email": "E-pošta",
+      "phone": "Mobitel (neobavezno)",
+      "phoneHint": "Samo za dan posjeta. Vinarija ga dobiva tek kad je rezervacija konačna.",
+      "note": "Poruka vinariji (neobavezno)",
+      "notePlaceholder": "Dolazite s kruzera? Alergije na hranu? Slavite nešto?",
+      "adults": "Svi u mojoj grupi imaju 18 ili više godina.",
+      "privacy": "Bez računa i bez plaćanja. E-pošta i mobitel ostaju kod nas dok rezervacija nije konačna.",
+      "submit": "Pošalji upit",
+      "sending": "Šaljem…",
+      "sentTitle": "Upit poslan",
+      "sentBody": "Vinarija obično odgovori unutar dana. Spremite poveznicu ispod da pratite upit, prihvatite novi termin ili ga otkažete.",
+      "sentLink": "Pogledaj moj upit",
+      "notConfigured": "Upiti uskoro. Ovaj pregled još nije povezan.",
+      "errors": {
+        "invalid": "Provjerite ime, e-poštu i datum.",
+        "adults": "Potvrdite da svi imaju 18 ili više godina.",
+        "guests": "Odaberite broj gostiju koji ova degustacija prima.",
+        "slot": "Taj termin više nije slobodan. Odaberite drugi.",
+        "too_many": "U zadnjih sat vremena poslali ste više upita. Pokušajte kasnije.",
+        "generic": "Nešto nije u redu. Pokušajte ponovno."
+      }
     }
   },
   "languageNames": {
@@ -214,5 +244,32 @@
     "taste": "Kakvog je okusa",
     "like": "Za usporedbu",
     "findWineries": "Vinarije s ovom sortom"
+  },
+  "requestPage": {
+    "metaTitle": "Vaš upit za degustaciju",
+    "title": "Vaš upit za degustaciju",
+    "hello": "Pozdrav {name}, ovo je stanje vašeg upita.",
+    "saveLink": "Spremite ovu stranicu. To je vaša privatna poveznica, račun nije potreban.",
+    "notFound": "Ovaj upit nije pronađen. Provjerite poveznicu.",
+    "requested": "Traženo",
+    "offered": "Vinarija predlaže",
+    "guests": "{n} gostiju",
+    "status": {
+      "new": "Čeka odgovor vinarije",
+      "answered": "Predložen novi termin",
+      "accepted": "Vinarija je potvrdila",
+      "declined": "Nije dostupno",
+      "expired": "Bez odgovora na vrijeme",
+      "closed": "Zatvoreno",
+      "guest_no_reply": "Zatvoreno, bez odgovora"
+    },
+    "acceptOffer": "Prihvati ovaj termin",
+    "withdraw": "Otkaži upit",
+    "acceptedNext": "Mjesto vam je rezervirano. Online plaćanje kreće u travnju 2027.; prije toga šaljemo vam poveznicu za plaćanje.",
+    "declinedNext": "Nažalost, vinarija vas tada ne može primiti. Probajte drugi termin ili drugu vinariju.",
+    "messages": "Poruke",
+    "fromWinery": "Vinarija",
+    "fromYou": "Vi",
+    "browse": "Pogledaj druge vinarije"
   }
 }

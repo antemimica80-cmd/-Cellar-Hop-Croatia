@@ -7,6 +7,8 @@ const messages: Record<string, string> = {
   approved: "Vinarija je odobrena i vidljiva gostima.",
   suspended: "Vinarija je skrivena s javne stranice.",
   draft: "Vinarija je vraćena u skicu.",
+  accepted: "Potvrđeno. Mjesta su rezervirana, gost je obaviješten na svojoj stranici.",
+  sent: "Odgovor je poslan gostu.",
 };
 
 /** Result banner after a dashboard form redirect (?msg= or ?error=). */

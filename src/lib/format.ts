@@ -19,3 +19,6 @@ export function formatDuration(minutes: number, lang: Lang): string {
     Math.round((minutes / 60) * 2) / 2,
   );
 }
+
+/** Current time in ms. Server pages that render per request call this instead of Date.now(). */
+export const nowMs = () => Date.now();

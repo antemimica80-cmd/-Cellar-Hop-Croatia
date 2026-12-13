@@ -168,7 +168,7 @@
     "responseTime": "Durchschnittliche Antwortzeit: {t}",
     "exactAddress": "Genaue Adresse und Anfahrt finden Sie in Ihrem Buchungsgutschein.",
     "book": "Buchen",
-    "bookingsOpen": "Buchungen ab April 2027",
+    "bookingsOpen": "Jetzt keine Zahlung. Das Weingut antwortet innerhalb von 24 Stunden.",
     "backToList": "Alle Weingüter",
     "noReviews": "Noch keine Bewertungen",
     "reviews": "{n} Bewertungen",
@@ -201,6 +201,36 @@
       "left": "noch {n}",
       "selected": "{when} für {n} Gäste",
       "localTime": "Alle Zeiten in kroatischer Ortszeit."
+    },
+    "request": {
+      "cta": "Diese Zeit anfragen",
+      "ctaNoSchedule": "Dieses Datum anfragen",
+      "titleNoSchedule": "Datum anfragen",
+      "noScheduleIntro": "Dieses Weingut bestätigt jeden Besuch persönlich. Schlagen Sie Datum und Uhrzeit vor; das Weingut antwortet oder bietet eine andere Zeit an.",
+      "date": "Datum",
+      "time": "Uhrzeit",
+      "name": "Ihr Name",
+      "email": "E-Mail",
+      "phone": "Handy (optional)",
+      "phoneHint": "Nur für den Besuchstag. Das Weingut erhält die Nummer erst, wenn Ihre Buchung feststeht.",
+      "note": "Nachricht an das Weingut (optional)",
+      "notePlaceholder": "Kommen Sie vom Kreuzfahrtschiff? Allergien? Etwas zu feiern?",
+      "adults": "Alle in meiner Gruppe sind mindestens 18 Jahre alt.",
+      "privacy": "Kein Konto und keine Zahlung nötig. E-Mail und Telefonnummer bleiben bei uns, bis Ihre Buchung feststeht.",
+      "submit": "Anfrage senden",
+      "sending": "Wird gesendet…",
+      "sentTitle": "Anfrage gesendet",
+      "sentBody": "Das Weingut antwortet meist innerhalb eines Tages. Speichern Sie den Link, um Ihre Anfrage zu sehen, eine neue Zeit anzunehmen oder abzusagen.",
+      "sentLink": "Meine Anfrage ansehen",
+      "notConfigured": "Anfragen sind bald möglich. Diese Vorschau ist noch nicht verbunden.",
+      "errors": {
+        "invalid": "Bitte prüfen Sie Name, E-Mail und Datum.",
+        "adults": "Bitte bestätigen Sie, dass alle mindestens 18 sind.",
+        "guests": "Bitte wählen Sie eine passende Gruppengröße.",
+        "slot": "Diese Zeit ist nicht mehr frei. Bitte wählen Sie eine andere.",
+        "too_many": "Sie haben in der letzten Stunde mehrere Anfragen gesendet. Bitte später erneut versuchen.",
+        "generic": "Etwas ist schiefgelaufen. Bitte erneut versuchen."
+      }
     }
   },
   "languageNames": {
@@ -214,5 +244,32 @@
     "taste": "Wie er schmeckt",
     "like": "Zum Vergleich",
     "findWineries": "Weingüter mit dieser Sorte"
+  },
+  "requestPage": {
+    "metaTitle": "Ihre Verkostungsanfrage",
+    "title": "Ihre Verkostungsanfrage",
+    "hello": "Hallo {name}, hier ist der aktuelle Stand Ihrer Anfrage.",
+    "saveLink": "Speichern Sie diese Seite. Es ist Ihr privater Link, kein Konto nötig.",
+    "notFound": "Diese Anfrage wurde nicht gefunden. Bitte prüfen Sie den Link.",
+    "requested": "Angefragt",
+    "offered": "Das Weingut schlägt vor",
+    "guests": "{n} Gäste",
+    "status": {
+      "new": "Wartet auf das Weingut",
+      "answered": "Neue Zeit vorgeschlagen",
+      "accepted": "Vom Weingut bestätigt",
+      "declined": "Nicht verfügbar",
+      "expired": "Keine Antwort rechtzeitig",
+      "closed": "Geschlossen",
+      "guest_no_reply": "Geschlossen, keine Antwort"
+    },
+    "acceptOffer": "Diese Zeit annehmen",
+    "withdraw": "Anfrage zurückziehen",
+    "acceptedNext": "Ihr Platz ist reserviert. Online-Zahlung startet im April 2027; wir senden Ihnen vorher einen Zahlungslink.",
+    "declinedNext": "Leider hat das Weingut zu dieser Zeit keinen Platz. Versuchen Sie eine andere Zeit oder ein anderes Weingut.",
+    "messages": "Nachrichten",
+    "fromWinery": "Weingut",
+    "fromYou": "Sie",
+    "browse": "Andere Weingüter ansehen"
   }
 }
