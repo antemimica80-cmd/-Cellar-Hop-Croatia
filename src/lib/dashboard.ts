@@ -21,7 +21,8 @@ export async function requireSession(lang: string): Promise<Session> {
   const { data } = await supabase.auth.getClaims();
   const claims = data?.claims;
   if (!claims?.sub) redirect(`/${lang}/login`);
-  const { data: profile } = await supabase.from("profiles").select("role").eq("id", claims.sub).single();
+  const { data: profile, error } = await supabase.from("profiles").select("role").eq("id", claims.sub).single();
+  if (error) console.error(`Profile query failed: ${error.message}`);
   return {
     supabase,
     userId: claims.sub,
