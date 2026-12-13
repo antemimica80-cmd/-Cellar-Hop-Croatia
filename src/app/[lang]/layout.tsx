@@ -8,6 +8,8 @@ import "../globals.css";
 const inter = Inter({ variable: "--font-inter", subsets: ["latin", "latin-ext"] });
 const outfit = Outfit({ variable: "--font-outfit", subsets: ["latin", "latin-ext"] });
 
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return locales.map((lang) => ({ lang }));
 }
@@ -39,8 +41,8 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
               Cellar Hop <span className="text-pink-200">Croatia</span>
             </Link>
             <nav className="flex items-center gap-5 text-sm text-pink-50">
-              <a href={`/${lang}#how`} className="hidden sm:inline">{dict.nav.howItWorks}</a>
-              <a href={`/${lang}#wineries`} className="hidden sm:inline">{dict.nav.forWineries}</a>
+              <Link href={`/${lang}#how`} className="hidden sm:inline">{dict.nav.howItWorks}</Link>
+              <Link href={`/${lang}#wineries`} className="hidden sm:inline">{dict.nav.forWineries}</Link>
               <Link href={`/${lang}/login`}>{dict.nav.login}</Link>
               <span className="flex gap-2" aria-label="Language">
                 {locales.map((l) => (
