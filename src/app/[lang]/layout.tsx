@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Fraunces, Inter } from "next/font/google";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { AuthHashHandler } from "@/components/auth-hash-handler";
 import { getDictionary, hasLocale, locales } from "@/lib/i18n";
 import "../globals.css";
 
@@ -60,6 +61,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
             </nav>
           </div>
         </header>
+        <AuthHashHandler />
         <div className="flex-1">{children}</div>
         <footer className="border-t border-line bg-panel py-10 text-sm text-muted">
           <div className="mx-auto flex max-w-6xl flex-wrap justify-between gap-4 px-5">

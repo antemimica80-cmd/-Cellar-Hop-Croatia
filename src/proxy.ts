@@ -20,6 +20,16 @@ export async function proxy(request: NextRequest) {
     (l) => pathname === `/${l}` || pathname.startsWith(`/${l}/`),
   );
 
+  // A sign-in link that fell back to the Site URL (redirect not on Supabase's allow list)
+  // still carries ?code= or ?token_hash=: finish the sign-in instead of dropping it.
+  const { searchParams } = request.nextUrl;
+  if (!pathname.startsWith("/auth/") && (searchParams.has("code") || (searchParams.has("token_hash") && searchParams.has("type")))) {
+    const url = request.nextUrl.clone();
+    url.pathname = "/auth/confirm";
+    if (!url.searchParams.has("next")) url.searchParams.set("next", "/hr/dashboard");
+    return NextResponse.redirect(url);
+  }
+
   if (!hasLocale && !pathname.startsWith("/auth/")) {
     const url = request.nextUrl.clone();
     url.pathname = `/${preferredLocale(request)}${pathname === "/" ? "" : pathname}`;
