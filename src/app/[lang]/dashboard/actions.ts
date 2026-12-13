@@ -6,6 +6,7 @@ import { redirect } from "next/navigation";
 import { capacityAt, toRule, zonedToUtc } from "@/lib/availability";
 import { filterContact } from "@/lib/contact-filter";
 import { slugify } from "@/lib/dashboard";
+import { composeExperience, gettingThere, GUIDE_LANGUAGES, INCLUDES, km, TASTING_TYPES } from "@/lib/winery-options";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { createClient } from "@/lib/supabase/server";
 
@@ -81,7 +82,7 @@ export async function updateProfile(fd: FormData) {
       updated_at: new Date().toISOString(),
     })
     .eq("id", id);
-  fail(fd, `/${id}`, error);
+  fail(fd, `/${id}/advanced`, error);
 
   const priv = await supabase.from("winery_private").upsert({
     winery_id: id,
@@ -95,7 +96,7 @@ export async function updateProfile(fd: FormData) {
     oib: str(fd, "oib"),
     in_vat_system: fd.get("in_vat_system") === "" ? null : bool(fd, "in_vat_system"),
   });
-  fail(fd, `/${id}`, priv.error);
+  fail(fd, `/${id}/advanced`, priv.error);
 
   const places = fd.getAll("popular_place_id").map(Number).filter(Boolean);
   await supabase.from("winery_popular_places").delete().eq("winery_id", id);
@@ -103,9 +104,75 @@ export async function updateProfile(fd: FormData) {
     const ins = await supabase
       .from("winery_popular_places")
       .insert(places.map((popular_place_id) => ({ winery_id: id, popular_place_id })));
-    fail(fd, `/${id}`, ins.error);
+    fail(fd, `/${id}/advanced`, ins.error);
   }
-  done(fd, `/${id}`);
+  done(fd, `/${id}/advanced`);
+}
+
+/**
+ * Step 1 of the simple setup: name, address (found on the map while typing),
+ * contacts, a few tick boxes and an optional short story in Croatian.
+ */
+export async function saveWineryBasics(fd: FormData) {
+  const { supabase } = await session();
+  const id = String(fd.get("winery_id"));
+  const back = `/${id}/winery`;
+  const name = str(fd, "name");
+  if (!name) return fail(fd, back, { message: "Upišite naziv vinarije." });
+  const lat = num(fd, "lat");
+  const lng = num(fd, "lng");
+  const place = str(fd, "place");
+  const hasPoint = lat !== null && lng !== null && Math.abs(lat) <= 90 && Math.abs(lng) <= 180;
+
+  const update: Record<string, unknown> = {
+    name,
+    story_hr: str(fd, "story_hr"),
+    founded_year: num(fd, "founded_year"),
+    wheelchair_access: bool(fd, "wheelchair_access"),
+    free_parking: bool(fd, "free_parking"),
+    wine_shop: bool(fd, "wine_shop"),
+    updated_at: new Date().toISOString(),
+  };
+  let nearPlaces: number[] = [];
+  if (hasPoint) {
+    // Public map shows the area only (about 1 km), never the house.
+    update.approx_lat = Math.round(lat * 100) / 100;
+    update.approx_lng = Math.round(lng * 100) / 100;
+    const [{ data: locs }, { data: popular }] = await Promise.all([
+      supabase.from("locations").select("id, level, lat, lng"),
+      supabase.from("popular_places").select("id, lat, lng"),
+    ]);
+    // The most specific catalog location nearby, otherwise the nearest region.
+    const scored = (locs ?? [])
+      .filter((l) => l.lat != null && l.lng != null)
+      .map((l) => ({ ...l, d: km(lat, lng, l.lat!, l.lng!) }));
+    const close = scored.filter((l) => l.level > 1 && l.d < 20).sort((a, b) => b.level - a.level || a.d - b.d)[0];
+    const region = scored.filter((l) => l.level === 1).sort((a, b) => a.d - b.d)[0];
+    update.location_id = (close ?? region)?.id ?? null;
+    nearPlaces = (popular ?? []).filter((p) => km(lat, lng, p.lat, p.lng) <= 60).map((p) => p.id);
+    if (place) Object.assign(update, gettingThere(place));
+  }
+  const { error } = await supabase.from("wineries").update(update).eq("id", id);
+  fail(fd, back, error);
+
+  const priv = await supabase.from("winery_private").upsert({
+    winery_id: id,
+    address: str(fd, "address"),
+    ...(hasPoint ? { lat, lng } : {}),
+    phone: str(fd, "phone"),
+    email: str(fd, "email"),
+  });
+  fail(fd, back, priv.error);
+
+  // Popular places: what the winemaker ticked, or else everything within an hour or so.
+  const ticked = fd.getAll("popular_place_id").map(Number).filter(Boolean);
+  const places = ticked.length ? ticked : nearPlaces;
+  if (places.length) {
+    await supabase.from("winery_popular_places").delete().eq("winery_id", id);
+    const ins = await supabase.from("winery_popular_places").insert(places.map((popular_place_id) => ({ winery_id: id, popular_place_id })));
+    fail(fd, back, ins.error);
+  }
+  done(fd, `/${id}`, "saved");
 }
 
 /** Winery asks for review (draft → pending); admin approves or suspends. */
@@ -142,7 +209,7 @@ export async function saveExperience(fd: FormData) {
   const { supabase } = await session();
   const wineryId = String(fd.get("winery_id"));
   const expId = str(fd, "experience_id");
-  const back = expId ? `/${wineryId}/experiences/${expId}` : `/${wineryId}/experiences`;
+  const back = expId ? `/${wineryId}/experiences/${expId}/advanced` : `/${wineryId}/experiences`;
   const titleEn = str(fd, "title_en");
   const price = num(fd, "price_eur");
   const duration = num(fd, "duration_minutes");
@@ -190,7 +257,52 @@ export async function saveExperience(fd: FormData) {
     const ins = await supabase.from("experience_wines").insert(wineIds.map((wine_id) => ({ experience_id: id, wine_id })));
     fail(fd, back, ins.error);
   }
-  done(fd, `/${wineryId}/experiences/${id}`);
+  done(fd, `/${wineryId}/experiences/${id}/advanced`);
+}
+
+/**
+ * Step 2 of the simple setup: a tasting made of clicks. The guest-facing title and
+ * "what's included" list are composed in English, German and Croatian.
+ */
+export async function saveSimpleExperience(fd: FormData) {
+  const { supabase } = await session();
+  const wineryId = String(fd.get("winery_id"));
+  const expId = str(fd, "experience_id");
+  const back = expId ? `/${wineryId}/experiences/${expId}` : `/${wineryId}/experiences/new`;
+  const type = String(fd.get("type") ?? "");
+  const wines = num(fd, "wines");
+  const duration = num(fd, "duration_minutes");
+  const price = num(fd, "price_other") ?? num(fd, "price_eur");
+  const minG = num(fd, "min_guests") ?? 1;
+  const maxG = num(fd, "max_guests");
+  if (!TASTING_TYPES[type] || !wines || !duration || !price || price <= 0 || !maxG) {
+    return fail(fd, back, { message: "Odaberite vrstu, broj vina, trajanje, cijenu i najveći broj gostiju." });
+  }
+  if (maxG < minG) return fail(fd, back, { message: "Najveći broj gostiju mora biti veći od najmanjeg." });
+  const includes = fd.getAll("includes").map(String).filter((k) => INCLUDES[k]);
+  const languages = fd.getAll("languages").map(String).filter((l) => GUIDE_LANGUAGES[l]);
+  const setup = { type, wines, includes };
+  const row = {
+    winery_id: wineryId,
+    ...composeExperience(setup),
+    description_en: null,
+    description_de: null,
+    setup,
+    duration_minutes: duration,
+    price_cents: Math.round(price * 100),
+    min_guests: minG,
+    max_guests: maxG,
+    languages: languages.length ? languages : ["en"],
+    private_available: bool(fd, "private_available"),
+    transfer_available: bool(fd, "transfer_available"),
+    is_active: bool(fd, "is_active"),
+  };
+  const id = expId ?? randomUUID();
+  const { error } = expId
+    ? await supabase.from("experiences").update(row).eq("id", expId)
+    : await supabase.from("experiences").insert({ ...row, id, slug: `${slugify(row.title_en)}-${id.slice(0, 4)}` });
+  fail(fd, back, error);
+  done(fd, `/${wineryId}/experiences`, "saved");
 }
 
 export async function deleteExperience(fd: FormData) {
