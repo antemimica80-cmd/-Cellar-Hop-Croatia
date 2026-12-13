@@ -130,7 +130,9 @@
       "short": "Do 2 sata",
       "private": "Moguća privatna degustacija",
       "transfer": "Moguć prijevoz",
-      "shortHint": "Malo vremena ili ste s kruzera?"
+      "shortHint": "Malo vremena ili ste s kruzera?",
+      "refine": "Filteri",
+      "close": "Zatvori"
     },
     "sort": {
       "label": "Poredak",
@@ -164,7 +166,12 @@
       "sparkling": "Pjenušava",
       "dessert": "Desertna"
     },
-    "map": "Karta"
+    "map": "Karta",
+    "seeDates": "Pogledaj termine",
+    "all": "Sve",
+    "showMap": "Prikaži kartu",
+    "hideMap": "Sakrij kartu",
+    "browse": "Pregledaj"
   },
   "winery": {
     "about": "O vinariji",

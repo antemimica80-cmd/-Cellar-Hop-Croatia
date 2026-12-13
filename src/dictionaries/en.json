@@ -130,7 +130,9 @@
       "short": "2 hours or less",
       "private": "Private tasting possible",
       "transfer": "Transport can be arranged",
-      "shortHint": "Short on time or on a cruise stop?"
+      "shortHint": "Short on time or on a cruise stop?",
+      "refine": "Refine",
+      "close": "Close"
     },
     "sort": {
       "label": "Sort",
@@ -164,7 +166,12 @@
       "sparkling": "Sparkling",
       "dessert": "Dessert"
     },
-    "map": "Map"
+    "map": "Map",
+    "seeDates": "See dates",
+    "all": "All",
+    "showMap": "Show map",
+    "hideMap": "Hide map",
+    "browse": "Browse"
   },
   "winery": {
     "about": "About the winery",

@@ -130,7 +130,9 @@
       "short": "Höchstens 2 Stunden",
       "private": "Private Weinprobe möglich",
       "transfer": "Transfer möglich",
-      "shortHint": "Wenig Zeit oder Landgang?"
+      "shortHint": "Wenig Zeit oder Landgang?",
+      "refine": "Filtern",
+      "close": "Schließen"
     },
     "sort": {
       "label": "Sortieren",
@@ -164,7 +166,12 @@
       "sparkling": "Schaumwein",
       "dessert": "Dessertwein"
     },
-    "map": "Karte"
+    "map": "Karte",
+    "seeDates": "Termine ansehen",
+    "all": "Alle",
+    "showMap": "Karte zeigen",
+    "hideMap": "Karte ausblenden",
+    "browse": "Stöbern"
   },
   "winery": {
     "about": "Über das Weingut",
