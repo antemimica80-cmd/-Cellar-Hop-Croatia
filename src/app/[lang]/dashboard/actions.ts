@@ -6,6 +6,7 @@ import { redirect } from "next/navigation";
 import { capacityAt, toRule, zonedToUtc } from "@/lib/availability";
 import { filterContact } from "@/lib/contact-filter";
 import { slugify } from "@/lib/dashboard";
+import { translateStory } from "@/lib/translate";
 import { composeExperience, gettingThere, GUIDE_LANGUAGES, INCLUDES, km, TASTING_TYPES } from "@/lib/winery-options";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { createClient } from "@/lib/supabase/server";
@@ -124,9 +125,10 @@ export async function saveWineryBasics(fd: FormData) {
   const place = str(fd, "place");
   const hasPoint = lat !== null && lng !== null && Math.abs(lat) <= 90 && Math.abs(lng) <= 180;
 
+  const storyHr = str(fd, "story_hr");
   const update: Record<string, unknown> = {
     name,
-    story_hr: str(fd, "story_hr"),
+    story_hr: storyHr,
     founded_year: num(fd, "founded_year"),
     wheelchair_access: bool(fd, "wheelchair_access"),
     free_parking: bool(fd, "free_parking"),
@@ -151,6 +153,13 @@ export async function saveWineryBasics(fd: FormData) {
     update.location_id = (close ?? region)?.id ?? null;
     nearPlaces = (popular ?? []).filter((p) => km(lat, lng, p.lat, p.lng) <= 60).map((p) => p.id);
     if (place) Object.assign(update, gettingThere(place));
+  }
+  // Guests read the story in English or German: translate it when it changed.
+  const { data: before } = await supabase.from("wineries").select("story_hr").eq("id", id).maybeSingle();
+  if (storyHr !== (before?.story_hr ?? null)) {
+    const t = storyHr ? await translateStory(storyHr) : null;
+    update.story_en = t?.en ?? null;
+    update.story_de = t?.de ?? null;
   }
   const { error } = await supabase.from("wineries").update(update).eq("id", id);
   fail(fd, back, error);
