@@ -1,0 +1,313 @@
+"use server";
+
+import { randomUUID } from "node:crypto";
+import { revalidatePath } from "next/cache";
+import { redirect } from "next/navigation";
+import { slugify } from "@/lib/dashboard";
+import { createAdminClient } from "@/lib/supabase/admin";
+import { createClient } from "@/lib/supabase/server";
+
+// Every action re-checks the session. Row Level Security decides what each user
+// may change; a database trigger keeps status and commission admin-only.
+
+const str = (fd: FormData, k: string) => {
+  const v = String(fd.get(k) ?? "").trim();
+  return v === "" ? null : v;
+};
+const num = (fd: FormData, k: string) => {
+  const v = str(fd, k);
+  if (v === null) return null;
+  const n = Number(v.replace(",", "."));
+  return Number.isFinite(n) ? n : null;
+};
+const bool = (fd: FormData, k: string) => fd.get(k) === "1";
+const lang = (fd: FormData) => (["en", "de", "hr"].includes(String(fd.get("lang"))) ? String(fd.get("lang")) : "hr");
+
+async function session() {
+  const supabase = await createClient();
+  const { data } = await supabase.auth.getClaims();
+  if (!data?.claims?.sub) throw new Error("Not signed in");
+  const { data: profile } = await supabase.from("profiles").select("role").eq("id", data.claims.sub).single();
+  return { supabase, userId: data.claims.sub, isAdmin: profile?.role === "admin" };
+}
+
+function done(fd: FormData, path: string, msg = "saved"): never {
+  revalidatePath("/[lang]", "layout"); // public catalog pages pick up the change
+  redirect(`/${lang(fd)}/dashboard${path}?msg=${msg}`);
+}
+
+function fail(fd: FormData, path: string, error: { message: string } | null): void {
+  if (error) redirect(`/${lang(fd)}/dashboard${path}?error=${encodeURIComponent(error.message)}`);
+}
+
+// ---------------------------------------------------------------------------
+// Wineries
+// ---------------------------------------------------------------------------
+
+export async function createWinery(fd: FormData) {
+  const { supabase, isAdmin } = await session();
+  if (!isAdmin) throw new Error("Admin only");
+  const name = str(fd, "name");
+  if (!name) return fail(fd, "", { message: "Upišite naziv vinarije." });
+  const id = randomUUID();
+  const { error } = await supabase.from("wineries").insert({ id, name, slug: `${slugify(name)}-${id.slice(0, 4)}` });
+  fail(fd, "", error);
+  await supabase.from("winery_private").insert({ winery_id: id });
+  done(fd, `/${id}`, "created");
+}
+
+export async function updateProfile(fd: FormData) {
+  const { supabase } = await session();
+  const id = String(fd.get("winery_id"));
+  const { error } = await supabase
+    .from("wineries")
+    .update({
+      name: str(fd, "name") ?? undefined,
+      location_id: num(fd, "location_id"),
+      approx_lat: num(fd, "approx_lat"),
+      approx_lng: num(fd, "approx_lng"),
+      story_hr: str(fd, "story_hr"),
+      story_en: str(fd, "story_en"),
+      story_de: str(fd, "story_de"),
+      founded_year: num(fd, "founded_year"),
+      wheelchair_access: bool(fd, "wheelchair_access"),
+      free_parking: bool(fd, "free_parking"),
+      wine_shop: bool(fd, "wine_shop"),
+      updated_at: new Date().toISOString(),
+    })
+    .eq("id", id);
+  fail(fd, `/${id}`, error);
+
+  const priv = await supabase.from("winery_private").upsert({
+    winery_id: id,
+    address: str(fd, "address"),
+    lat: num(fd, "lat"),
+    lng: num(fd, "lng"),
+    directions_en: str(fd, "directions_en"),
+    directions_de: str(fd, "directions_de"),
+    phone: str(fd, "phone"),
+    email: str(fd, "email"),
+    oib: str(fd, "oib"),
+    in_vat_system: fd.get("in_vat_system") === "" ? null : bool(fd, "in_vat_system"),
+  });
+  fail(fd, `/${id}`, priv.error);
+
+  const places = fd.getAll("popular_place_id").map(Number).filter(Boolean);
+  await supabase.from("winery_popular_places").delete().eq("winery_id", id);
+  if (places.length) {
+    const ins = await supabase
+      .from("winery_popular_places")
+      .insert(places.map((popular_place_id) => ({ winery_id: id, popular_place_id })));
+    fail(fd, `/${id}`, ins.error);
+  }
+  done(fd, `/${id}`);
+}
+
+/** Winery asks for review (draft → pending); admin approves or suspends. */
+export async function setStatus(fd: FormData) {
+  const { supabase, isAdmin } = await session();
+  const id = String(fd.get("winery_id"));
+  const status = String(fd.get("status"));
+  if (!isAdmin && status !== "pending") throw new Error("Admin only");
+  if (!["draft", "pending", "approved", "suspended"].includes(status)) throw new Error("Bad status");
+  const { error } = await supabase
+    .from("wineries")
+    .update({ status, ...(status === "approved" ? { approved_at: new Date().toISOString() } : {}) })
+    .eq("id", id);
+  fail(fd, `/${id}`, error);
+  done(fd, `/${id}`, status);
+}
+
+export async function setCommission(fd: FormData) {
+  const { supabase, isAdmin } = await session();
+  if (!isAdmin) throw new Error("Admin only");
+  const id = String(fd.get("winery_id"));
+  const pct = num(fd, "commission_pct");
+  if (pct === null || pct < 12 || pct > 15) return fail(fd, `/${id}/access`, { message: "Provizija mora biti između 12 i 15 %." });
+  const { error } = await supabase.from("wineries").update({ commission_bps: Math.round(pct * 100) }).eq("id", id);
+  fail(fd, `/${id}/access`, error);
+  done(fd, `/${id}/access`);
+}
+
+// ---------------------------------------------------------------------------
+// Experiences
+// ---------------------------------------------------------------------------
+
+export async function saveExperience(fd: FormData) {
+  const { supabase } = await session();
+  const wineryId = String(fd.get("winery_id"));
+  const expId = str(fd, "experience_id");
+  const back = expId ? `/${wineryId}/experiences/${expId}` : `/${wineryId}/experiences`;
+  const titleEn = str(fd, "title_en");
+  const price = num(fd, "price_eur");
+  const duration = num(fd, "duration_minutes");
+  const minG = num(fd, "min_guests") ?? 1;
+  const maxG = num(fd, "max_guests");
+  if (!titleEn || price === null || price <= 0 || !duration || !maxG || maxG < minG) {
+    return fail(fd, back, { message: "Provjerite naziv na engleskom, cijenu, trajanje i broj gostiju." });
+  }
+  const languages = fd.getAll("languages").map(String);
+  const row = {
+    winery_id: wineryId,
+    title_en: titleEn,
+    title_de: str(fd, "title_de"),
+    title_hr: str(fd, "title_hr"),
+    description_en: str(fd, "description_en"),
+    description_de: str(fd, "description_de"),
+    duration_minutes: duration,
+    price_cents: Math.round(price * 100),
+    min_guests: minG,
+    max_guests: maxG,
+    food_included: bool(fd, "food_included"),
+    languages: languages.length ? languages : ["en"],
+    booking_mode: String(fd.get("booking_mode") ?? "request"),
+    instant_after_days: num(fd, "instant_after_days") ?? 2,
+    is_active: bool(fd, "is_active"),
+  };
+  const id = expId ?? randomUUID();
+  const { error } = expId
+    ? await supabase.from("experiences").update(row).eq("id", expId)
+    : await supabase.from("experiences").insert({ ...row, id, slug: `${slugify(titleEn)}-${id.slice(0, 4)}` });
+  fail(fd, back, error);
+
+  const wineIds = fd.getAll("wine_id").map(String);
+  await supabase.from("experience_wines").delete().eq("experience_id", id);
+  if (wineIds.length) {
+    const ins = await supabase.from("experience_wines").insert(wineIds.map((wine_id) => ({ experience_id: id, wine_id })));
+    fail(fd, back, ins.error);
+  }
+  done(fd, `/${wineryId}/experiences/${id}`);
+}
+
+export async function deleteExperience(fd: FormData) {
+  const { supabase } = await session();
+  const wineryId = String(fd.get("winery_id"));
+  const { error } = await supabase.from("experiences").delete().eq("id", String(fd.get("experience_id")));
+  // Experiences with bookings cannot be deleted (foreign key): deactivate them instead.
+  fail(fd, `/${wineryId}/experiences`, error && { message: "Degustacija ima rezervacije. Isključite je umjesto brisanja." });
+  done(fd, `/${wineryId}/experiences`, "deleted");
+}
+
+// ---------------------------------------------------------------------------
+// Wines
+// ---------------------------------------------------------------------------
+
+export async function saveWine(fd: FormData) {
+  const { supabase } = await session();
+  const wineryId = String(fd.get("winery_id"));
+  const name = str(fd, "name");
+  if (!name) return fail(fd, `/${wineryId}/wines`, { message: "Upišite naziv vina." });
+  const id = randomUUID();
+  const { error } = await supabase.from("wines").insert({
+    id,
+    winery_id: wineryId,
+    name,
+    vintage: num(fd, "vintage"),
+    color: str(fd, "color"),
+    description_en: str(fd, "description_en"),
+    description_de: str(fd, "description_de"),
+    awards: str(fd, "awards"),
+  });
+  fail(fd, `/${wineryId}/wines`, error);
+  const grapes = fd.getAll("grape_id").map(Number).filter(Boolean);
+  if (grapes.length) {
+    const ins = await supabase.from("wine_grapes").insert(grapes.map((g) => ({ wine_id: id, grape_variety_id: g })));
+    fail(fd, `/${wineryId}/wines`, ins.error);
+  }
+  done(fd, `/${wineryId}/wines`);
+}
+
+export async function deleteWine(fd: FormData) {
+  const { supabase } = await session();
+  const wineryId = String(fd.get("winery_id"));
+  const { error } = await supabase.from("wines").delete().eq("id", String(fd.get("wine_id")));
+  fail(fd, `/${wineryId}/wines`, error);
+  done(fd, `/${wineryId}/wines`, "deleted");
+}
+
+// ---------------------------------------------------------------------------
+// Photos
+// ---------------------------------------------------------------------------
+
+/**
+ * Photos are uploaded from the browser straight to Supabase Storage (Vercel caps
+ * request bodies at 4.5 MB); this action only records the uploaded paths.
+ */
+export async function registerPhotos(wineryId: string, paths: string[], tags: string[]) {
+  const { supabase } = await session();
+  const clean = paths.filter((p) => p.startsWith(`${wineryId}/`) && !p.includes(".."));
+  if (!clean.length) return { error: "Nema fotografija." };
+  const allowedTags = ["tasting", "winemaker", "winery", "vineyard", "cellar"];
+  const { error } = await supabase.from("photos").insert(
+    clean.map((storage_path) => ({ winery_id: wineryId, storage_path, tags: tags.filter((t) => allowedTags.includes(t)) })),
+  );
+  if (error) return { error: error.message };
+  revalidatePath("/[lang]", "layout");
+  return { error: null };
+}
+
+export async function setCoverPhoto(fd: FormData) {
+  const { supabase } = await session();
+  const wineryId = String(fd.get("winery_id"));
+  await supabase.from("photos").update({ is_cover: false }).eq("winery_id", wineryId).eq("is_cover", true);
+  const { error } = await supabase.from("photos").update({ is_cover: true }).eq("id", String(fd.get("photo_id")));
+  fail(fd, `/${wineryId}/photos`, error);
+  done(fd, `/${wineryId}/photos`);
+}
+
+export async function deletePhoto(fd: FormData) {
+  const { supabase } = await session();
+  const wineryId = String(fd.get("winery_id"));
+  const { data: photo } = await supabase.from("photos").select("storage_path").eq("id", String(fd.get("photo_id"))).single();
+  if (photo) await supabase.storage.from("winery-photos").remove([photo.storage_path]);
+  const { error } = await supabase.from("photos").delete().eq("id", String(fd.get("photo_id")));
+  fail(fd, `/${wineryId}/photos`, error);
+  done(fd, `/${wineryId}/photos`, "deleted");
+}
+
+// ---------------------------------------------------------------------------
+// Access (admin): invite a winemaker by email and link them to the winery
+// ---------------------------------------------------------------------------
+
+export async function inviteMember(fd: FormData) {
+  const { isAdmin } = await session();
+  if (!isAdmin) throw new Error("Admin only");
+  const wineryId = String(fd.get("winery_id"));
+  const back = `/${wineryId}/access`;
+  const email = str(fd, "email")?.toLowerCase();
+  if (!email?.includes("@")) return fail(fd, back, { message: "Upišite ispravan e-mail." });
+
+  const admin = createAdminClient();
+  const site = process.env.NEXT_PUBLIC_SITE_URL ?? "";
+  let userId: string | undefined;
+  const invited = await admin.auth.admin.inviteUserByEmail(email, {
+    redirectTo: `${site}/auth/confirm?next=/hr/dashboard`,
+  });
+  if (invited.data.user) {
+    userId = invited.data.user.id;
+  } else {
+    // Already registered: find the existing account.
+    for (let page = 1; !userId && page <= 20; page++) {
+      const { data } = await admin.auth.admin.listUsers({ page, perPage: 200 });
+      userId = data.users.find((u) => u.email?.toLowerCase() === email)?.id;
+      if (data.users.length < 200) break;
+    }
+  }
+  if (!userId) return fail(fd, back, invited.error ?? { message: "Korisnik nije pronađen." });
+  const { error } = await admin.from("winery_members").upsert({ winery_id: wineryId, user_id: userId });
+  fail(fd, back, error);
+  done(fd, back, "invited");
+}
+
+export async function removeMember(fd: FormData) {
+  const { supabase, isAdmin } = await session();
+  if (!isAdmin) throw new Error("Admin only");
+  const wineryId = String(fd.get("winery_id"));
+  const { error } = await supabase
+    .from("winery_members")
+    .delete()
+    .eq("winery_id", wineryId)
+    .eq("user_id", String(fd.get("user_id")));
+  fail(fd, `/${wineryId}/access`, error);
+  done(fd, `/${wineryId}/access`, "deleted");
+}

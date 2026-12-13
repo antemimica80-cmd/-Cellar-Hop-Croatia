@@ -1,31 +1,69 @@
-import { notFound, redirect } from "next/navigation";
-import { connection } from "next/server";
-import { getDictionary, hasLocale } from "@/lib/i18n";
-import { createClient } from "@/lib/supabase/server";
+import Link from "next/link";
+import { redirect } from "next/navigation";
+import { Flash } from "@/components/flash";
+import { Field, Submit, Text } from "@/components/form-fields";
+import { requireSession } from "@/lib/dashboard";
+import { createWinery } from "./actions";
 
-export default async function DashboardPage({ params }: PageProps<"/[lang]/dashboard">) {
-  await connection(); // always per request: reads the session cookie
+const statusLabel: Record<string, string> = {
+  draft: "Skica",
+  pending: "Čeka odobrenje",
+  approved: "Objavljena",
+  suspended: "Skrivena",
+};
+
+export default async function DashboardPage({ params, searchParams }: PageProps<"/[lang]/dashboard">) {
   const { lang } = await params;
-  if (!hasLocale(lang)) notFound();
-  if (!process.env.NEXT_PUBLIC_SUPABASE_URL) redirect(`/${lang}/login`);
+  const s = await requireSession(lang);
+  const { data: wineries } = await s.supabase
+    .from("wineries")
+    .select("id, name, status, updated_at")
+    .order("name");
 
-  const supabase = await createClient();
-  const { data } = await supabase.auth.getClaims();
-  const email = data?.claims?.email as string | undefined;
-  if (!data?.claims) redirect(`/${lang}/login`);
+  // A winemaker with exactly one winery goes straight to it.
+  if (!s.isAdmin && wineries?.length === 1) redirect(`/${lang}/dashboard/${wineries[0].id}`);
 
-  const dict = await getDictionary(lang);
   return (
-    <main className="mx-auto max-w-3xl px-5 py-16">
-      <h1 className="font-display text-3xl font-bold">{dict.dashboard.title}</h1>
-      <p className="mt-2 text-muted">
-        {dict.dashboard.signedInAs} {email}
-      </p>
-      <p className="mt-6 rounded-2xl border border-line bg-panel p-5">{dict.dashboard.comingSoon}</p>
-      <form action="/auth/signout" method="post" className="mt-6">
-        <input type="hidden" name="lang" value={lang} />
-        <button className="rounded-xl border border-line px-4 py-2">{dict.dashboard.signOut}</button>
-      </form>
+    <main className="mx-auto max-w-4xl px-5 py-12">
+      <Flash searchParams={searchParams} />
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <h1 className="font-display text-3xl font-bold">{s.isAdmin ? "Administracija" : "Vaše vinarije"}</h1>
+          <p className="mt-1 text-muted">Prijavljeni ste kao {s.email}</p>
+        </div>
+        <form action="/auth/signout" method="post">
+          <input type="hidden" name="lang" value={lang} />
+          <button className="rounded-xl border border-line px-4 py-2">Odjava</button>
+        </form>
+      </div>
+
+      <ul className="mt-8 divide-y divide-line rounded-2xl border border-line">
+        {(wineries ?? []).map((w) => (
+          <li key={w.id}>
+            <Link href={`/${lang}/dashboard/${w.id}`} className="flex items-center justify-between gap-4 p-4 hover:bg-panel">
+              <span className="font-semibold">{w.name}</span>
+              <span className="text-sm text-muted">{statusLabel[w.status] ?? w.status}</span>
+            </Link>
+          </li>
+        ))}
+        {!wineries?.length && (
+          <li className="p-4 text-muted">
+            {s.isAdmin ? "Još nema upisanih vinarija." : "Vaš račun još nije povezan s vinarijom. Javite se na hello@cellarhop."}
+          </li>
+        )}
+      </ul>
+
+      {s.isAdmin && (
+        <form action={createWinery} className="mt-8 flex flex-wrap items-end gap-3 rounded-2xl border border-line p-5">
+          <input type="hidden" name="lang" value={lang} />
+          <div className="min-w-64 flex-1">
+            <Field label="Nova vinarija">
+              <Text name="name" required placeholder="npr. Vinarija Vicelić" />
+            </Field>
+          </div>
+          <Submit>Upiši vinariju</Submit>
+        </form>
+      )}
     </main>
   );
 }
