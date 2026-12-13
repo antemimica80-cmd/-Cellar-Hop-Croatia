@@ -1,7 +1,6 @@
 import Form from "next/form";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Landscape } from "@/components/landscape";
 import { WineryCard } from "@/components/winery-card";
 import { featuredGrapes, grapeGuide } from "@/data/grape-guide";
 import { t } from "@/lib/catalog-types";
@@ -32,8 +31,16 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
   return (
     <main>
       <section className="relative isolate overflow-hidden text-white">
-        <Landscape className="absolute inset-0 -z-10 h-full w-full" />
-        <div className="absolute inset-0 -z-10 bg-gradient-to-b from-[#2b1a14]/55 via-[#2b1a14]/25 to-[#2b1a14]/65" />
+        {/* Temporary hero photo from Ante (13 Dec 2026): terraced vineyards above the sea. */}
+        {/* eslint-disable-next-line @next/next/no-img-element -- static export has no image optimizer */}
+        <img
+          src={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/images/hero-vineyards-sea.jpg`}
+          alt=""
+          className="absolute inset-0 -z-10 h-full w-full object-cover object-[30%_40%]"
+          fetchPriority="high"
+        />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#1e1410]/75 via-[#1e1410]/40 to-[#1e1410]/10" />
+        <div className="absolute inset-0 -z-10 bg-[#1e1410]/30 sm:bg-transparent" />
         <div className="mx-auto max-w-6xl px-5 pb-12 pt-14 sm:pb-20 sm:pt-24">
           <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[#fbe3b0]">{dict.home.eyebrow}</p>
           <h1 className="mt-3 max-w-2xl font-display text-4xl font-semibold leading-[1.1] sm:text-6xl">
