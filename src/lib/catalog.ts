@@ -9,6 +9,8 @@ import type { Catalog, Experience, Grape, Localized, Location, PopularPlace, Win
 const loc = (r: any, prefix: string): Localized | null =>
   r[`${prefix}_en`] ? { en: r[`${prefix}_en`], de: r[`${prefix}_de`], hr: r[`${prefix}_hr`] } : null;
 
+const emptyCatalog: Catalog = { source: "supabase", wineries: [], locations: [], popularPlaces: [], grapes: [] };
+
 /**
  * Public catalog: approved wineries with active experiences.
  * Reads Supabase with the publishable key (RLS limits it to public rows);
@@ -40,8 +42,12 @@ export const getCatalog = cache(async (): Promise<Catalog> => {
       )
       .eq("status", "approved"),
   ]);
-  for (const res of [locRes, placeRes, grapeRes, wineryRes]) {
-    if (res.error) throw new Error(`Catalog query failed: ${res.error.message}`);
+  const failed = [locRes, placeRes, grapeRes, wineryRes].find((res) => res.error);
+  if (failed?.error) {
+    // An unreachable or not yet migrated database must not break the build or the whole site:
+    // log it and show an empty catalog. Pages revalidate every 5 minutes and recover on their own.
+    console.error(`Catalog query failed: ${failed.error.message}`);
+    return emptyCatalog;
   }
 
   const locRows = locRes.data as any[];
