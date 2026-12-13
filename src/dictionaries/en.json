@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "title": "Cellar Hop Croatia – book wine tastings at Croatian wineries",
+    "description": "Find a winery, pick a time and pay online. Wine tastings from Istria to Pelješac, hosted by the winemakers themselves."
+  },
+  "nav": { "wineries": "Wineries", "howItWorks": "How it works", "forWineries": "For wineries", "login": "Winery login" },
+  "home": {
+    "title": "Book a tasting at Croatia's wineries",
+    "subtitle": "From Istria to Pelješac: choose a winery, pick a time and pay online. The winemaker will be expecting you.",
+    "search": { "region": "Region", "anyRegion": "All of Croatia", "date": "Date", "guests": "Guests", "submit": "Search" },
+    "comingSoon": "Bookings open in April 2027. The first wineries are joining now.",
+    "stepsTitle": "How it works",
+    "steps": [
+      { "title": "Find your tasting", "text": "Search by region, grape variety or the town you are staying in." },
+      { "title": "Book or ask", "text": "Book instantly, or send one request to several wineries and take the first yes." },
+      { "title": "Pay securely", "text": "Pay by card. Free cancellation up to 48 hours before your tasting." },
+      { "title": "Meet the winemaker", "text": "Get the address and directions in your voucher, then rate your visit." }
+    ]
+  },
+  "forWineries": {
+    "title": "For wineries",
+    "text": "Joining is free. You pay a commission only on completed tastings, and the money reaches you 24 hours after your guests leave.",
+    "cta": "Log in to your winery account"
+  },
+  "auth": {
+    "title": "Winery login",
+    "intro": "Enter your email and we will send you a login link.",
+    "email": "Email",
+    "submit": "Send login link",
+    "sent": "Check your inbox: we sent you a login link.",
+    "error": "We could not send the link. Please try again.",
+    "notConfigured": "Login is not configured yet on this preview."
+  },
+  "dashboard": {
+    "title": "Your winery",
+    "signedInAs": "Signed in as",
+    "comingSoon": "Your profile, calendar and bookings will appear here in the next build phases.",
+    "signOut": "Sign out"
+  },
+  "footer": { "adultsOnly": "Wine tastings are for guests aged 18 and over.", "rights": "Cellar Hop Croatia" }
+}

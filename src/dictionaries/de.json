@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "title": "Cellar Hop Croatia – Weinproben in kroatischen Weingütern buchen",
+    "description": "Weingut finden, Termin wählen, online bezahlen. Weinproben von Istrien bis Pelješac, direkt bei den Winzern."
+  },
+  "nav": { "wineries": "Weingüter", "howItWorks": "So funktioniert's", "forWineries": "Für Weingüter", "login": "Login für Weingüter" },
+  "home": {
+    "title": "Weinproben in Kroatiens Weingütern buchen",
+    "subtitle": "Von Istrien bis Pelješac: Weingut wählen, Termin aussuchen und online bezahlen. Der Winzer erwartet Sie.",
+    "search": { "region": "Region", "anyRegion": "Ganz Kroatien", "date": "Datum", "guests": "Gäste", "submit": "Suchen" },
+    "comingSoon": "Buchungen sind ab April 2027 möglich. Die ersten Weingüter sind schon dabei.",
+    "stepsTitle": "So funktioniert's",
+    "steps": [
+      { "title": "Weinprobe finden", "text": "Suchen Sie nach Region, Rebsorte oder Ihrem Urlaubsort." },
+      { "title": "Buchen oder anfragen", "text": "Sofort buchen oder eine Anfrage an mehrere Weingüter senden und die erste Zusage nehmen." },
+      { "title": "Sicher bezahlen", "text": "Bezahlung per Karte. Kostenlose Stornierung bis 48 Stunden vor der Weinprobe." },
+      { "title": "Den Winzer treffen", "text": "Adresse und Anfahrt stehen in Ihrem Gutschein. Danach bewerten Sie Ihren Besuch." }
+    ]
+  },
+  "forWineries": {
+    "title": "Für Weingüter",
+    "text": "Die Teilnahme ist kostenlos. Sie zahlen nur eine Provision auf durchgeführte Weinproben, und das Geld ist 24 Stunden nach dem Besuch bei Ihnen.",
+    "cta": "Zum Weingut-Konto"
+  },
+  "auth": {
+    "title": "Login für Weingüter",
+    "intro": "Geben Sie Ihre E-Mail-Adresse ein, wir senden Ihnen einen Login-Link.",
+    "email": "E-Mail",
+    "submit": "Login-Link senden",
+    "sent": "Bitte prüfen Sie Ihr Postfach: Der Login-Link ist unterwegs.",
+    "error": "Der Link konnte nicht gesendet werden. Bitte versuchen Sie es erneut.",
+    "notConfigured": "Der Login ist in dieser Vorschau noch nicht eingerichtet."
+  },
+  "dashboard": {
+    "title": "Ihr Weingut",
+    "signedInAs": "Angemeldet als",
+    "comingSoon": "Profil, Kalender und Buchungen erscheinen hier in den nächsten Ausbaustufen.",
+    "signOut": "Abmelden"
+  },
+  "footer": { "adultsOnly": "Weinproben nur für Gäste ab 18 Jahren.", "rights": "Cellar Hop Croatia" }
+}
