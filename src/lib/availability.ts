@@ -116,3 +116,38 @@ export function availableSlots(
 }
 
 export const WEEKDAYS_HR = ["ponedjeljak", "utorak", "srijeda", "četvrtak", "petak", "subota", "nedjelja"];
+
+/** Places per start time at that moment: the largest capacity of the rules that cover it. */
+export function capacityAt(rules: ScheduleRule[], startsAt: string, fallback: number): number {
+  const at = new Date(startsAt);
+  const date = zonedDate(at);
+  const time = new Intl.DateTimeFormat("en-GB", { timeZone: WINERY_TZ, hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(at);
+  const fitting = rules.filter(
+    (r) =>
+      r.weekday === isoWeekday(date) &&
+      r.start <= time &&
+      time < r.end &&
+      (!r.validFrom || date >= r.validFrom) &&
+      (!r.validTo || date <= r.validTo),
+  );
+  return fitting.length ? Math.max(...fitting.map((r) => r.capacity)) : fallback;
+}
+
+/** Rule rows as Supabase returns them → ScheduleRule. */
+export const toRule = (r: {
+  weekday: number;
+  start_time: string;
+  end_time: string;
+  slot_every_minutes: number;
+  capacity: number;
+  valid_from: string | null;
+  valid_to: string | null;
+}): ScheduleRule => ({
+  weekday: r.weekday,
+  start: String(r.start_time).slice(0, 5),
+  end: String(r.end_time).slice(0, 5),
+  every: r.slot_every_minutes,
+  capacity: r.capacity,
+  validFrom: r.valid_from,
+  validTo: r.valid_to,
+});

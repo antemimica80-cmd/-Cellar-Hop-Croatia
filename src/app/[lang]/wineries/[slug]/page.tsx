@@ -45,7 +45,7 @@ function Price({ cents, lang, dict, size = "text-xl" }: { cents: number; lang: L
   );
 }
 
-function ExperienceCard({ e, lang, dict }: { e: Experience; lang: Lang; dict: Dictionary }) {
+function ExperienceCard({ e, winerySlug, lang, dict }: { e: Experience; winerySlug: string; lang: Lang; dict: Dictionary }) {
   const w = dict.winery;
   const included = lines(e.includes, lang);
   return (
@@ -96,6 +96,8 @@ function ExperienceCard({ e, lang, dict }: { e: Experience; lang: Lang; dict: Di
         {e.languages.map((l) => dict.languageNames[l as keyof Dictionary["languageNames"]] ?? l).join(", ")}
       </p>
       <AvailabilityPicker
+        winerySlug={winerySlug}
+        experienceSlug={e.slug}
         schedule={e.schedule}
         durationMinutes={e.durationMinutes}
         minGuests={e.minGuests}
@@ -104,9 +106,6 @@ function ExperienceCard({ e, lang, dict }: { e: Experience; lang: Lang; dict: Di
         dict={dict}
       />
       <div className="mt-4 flex flex-wrap items-center gap-3 border-t border-line pt-4">
-        <button type="button" disabled className="min-h-12 rounded-xl bg-wine px-6 font-semibold text-white opacity-60">
-          {w.book}
-        </button>
         <span className="text-sm">
           <span className="font-semibold text-olive">✓ {dict.catalog.card.freeCancel}</span>
           <span className="block text-muted">{w.bookingsOpen}</span>
@@ -209,7 +208,7 @@ export default async function WineryPage({ params }: PageProps<"/[lang]/wineries
               <h2 className="font-display text-3xl font-semibold">{w.experiences}</h2>
               <div className="mt-4 flex flex-col gap-5">
                 {winery.experiences.map((e) => (
-                  <ExperienceCard key={e.slug} e={e} lang={lang} dict={dict} />
+                  <ExperienceCard key={e.slug} e={e} winerySlug={winery.slug} lang={lang} dict={dict} />
                 ))}
               </div>
               {lang === "en" && <p className="mt-3 text-sm text-muted">{w.payNote}</p>}

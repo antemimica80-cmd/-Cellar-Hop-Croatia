@@ -168,7 +168,7 @@
     "responseTime": "Average reply time: {t}",
     "exactAddress": "The exact address and directions are in your booking voucher.",
     "book": "Book",
-    "bookingsOpen": "Bookings open in April 2027",
+    "bookingsOpen": "No payment now. The winery replies within 24 hours.",
     "backToList": "All wineries",
     "noReviews": "No reviews yet",
     "reviews": "{n} reviews",
@@ -201,6 +201,36 @@
       "left": "{n} left",
       "selected": "{when} for {n} guests",
       "localTime": "Times are local Croatian time."
+    },
+    "request": {
+      "cta": "Request this time",
+      "ctaNoSchedule": "Request this date",
+      "titleNoSchedule": "Request a date",
+      "noScheduleIntro": "This winery confirms each visit personally. Suggest a date and time and they will reply, or offer another time.",
+      "date": "Date",
+      "time": "Time",
+      "name": "Your name",
+      "email": "Email",
+      "phone": "Mobile (optional)",
+      "phoneHint": "Only for the day of your visit. The winery gets it only once your booking is final.",
+      "note": "Message to the winery (optional)",
+      "notePlaceholder": "Arriving from a cruise ship? Any food allergies? Celebrating something?",
+      "adults": "Everyone in my group is 18 or older.",
+      "privacy": "No account and no payment needed. Your email and phone stay with us until your booking is final.",
+      "submit": "Send request",
+      "sending": "Sending…",
+      "sentTitle": "Request sent",
+      "sentBody": "The winery usually replies within a day. Save the link below to check your request, accept a new time or cancel it.",
+      "sentLink": "View my request",
+      "notConfigured": "Requests open soon. This preview is not connected yet.",
+      "errors": {
+        "invalid": "Please check your name, email and the date.",
+        "adults": "Please confirm everyone is 18 or older.",
+        "guests": "Please pick a group size this tasting allows.",
+        "slot": "That time is no longer available. Please pick another one.",
+        "too_many": "You have sent several requests in the last hour. Please try again later.",
+        "generic": "Something went wrong. Please try again."
+      }
     }
   },
   "languageNames": {
@@ -214,5 +244,32 @@
     "taste": "What it tastes like",
     "like": "If you know",
     "findWineries": "Wineries pouring it"
+  },
+  "requestPage": {
+    "metaTitle": "Your tasting request",
+    "title": "Your tasting request",
+    "hello": "Hello {name}, here is the latest on your request.",
+    "saveLink": "Bookmark this page. It is your private link, no account needed.",
+    "notFound": "We could not find this request. Please check the link.",
+    "requested": "Requested",
+    "offered": "The winery suggests",
+    "guests": "{n} guests",
+    "status": {
+      "new": "Waiting for the winery",
+      "answered": "New time suggested",
+      "accepted": "Confirmed by the winery",
+      "declined": "Not available",
+      "expired": "No reply in time",
+      "closed": "Closed",
+      "guest_no_reply": "Closed, no reply"
+    },
+    "acceptOffer": "Accept this time",
+    "withdraw": "Cancel request",
+    "acceptedNext": "Your place is held. Online payment opens in April 2027; we will email you a payment link before then.",
+    "declinedNext": "Sorry, the winery cannot host you then. Try another time or another winery.",
+    "messages": "Messages",
+    "fromWinery": "Winery",
+    "fromYou": "You",
+    "browse": "Browse other wineries"
   }
 }
