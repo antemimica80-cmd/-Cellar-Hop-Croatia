@@ -3,18 +3,41 @@
     "title": "Cellar Hop Croatia – rezervirajte degustaciju u hrvatskim vinarijama",
     "description": "Pronađite vinariju, odaberite termin i platite online. Degustacije od Istre do Pelješca, uz same vinare."
   },
-  "nav": { "wineries": "Vinarije", "howItWorks": "Kako radi", "forWineries": "Za vinarije", "login": "Prijava za vinarije" },
+  "nav": {
+    "wineries": "Vinarije",
+    "howItWorks": "Kako radi",
+    "forWineries": "Za vinarije",
+    "login": "Prijava za vinarije"
+  },
   "home": {
     "title": "Rezervirajte degustaciju u hrvatskim vinarijama",
     "subtitle": "Od Istre do Pelješca: odaberite vinariju, termin i platite online. Vinar vas očekuje.",
-    "search": { "region": "Regija", "anyRegion": "Cijela Hrvatska", "date": "Datum", "guests": "Gosti", "submit": "Traži" },
+    "search": {
+      "region": "Regija",
+      "anyRegion": "Cijela Hrvatska",
+      "date": "Datum",
+      "guests": "Gosti",
+      "submit": "Traži"
+    },
     "comingSoon": "Rezervacije se otvaraju u travnju 2027. Prve vinarije se upravo upisuju.",
     "stepsTitle": "Kako radi",
     "steps": [
-      { "title": "Pronađite degustaciju", "text": "Tražite po regiji, sorti ili mjestu u kojem ste smješteni." },
-      { "title": "Rezervirajte ili pitajte", "text": "Rezervirajte odmah ili pošaljite jedan upit na više vinarija i uzmite prvu potvrdu." },
-      { "title": "Platite sigurno", "text": "Plaćanje karticom. Besplatno otkazivanje do 48 sati prije degustacije." },
-      { "title": "Upoznajte vinara", "text": "Adresu i upute dobivate u vaučeru, a nakon posjeta ocijenite vinariju." }
+      {
+        "title": "Pronađite degustaciju",
+        "text": "Tražite po regiji, sorti ili mjestu u kojem ste smješteni."
+      },
+      {
+        "title": "Rezervirajte ili pitajte",
+        "text": "Rezervirajte odmah ili pošaljite jedan upit na više vinarija i uzmite prvu potvrdu."
+      },
+      {
+        "title": "Platite sigurno",
+        "text": "Plaćanje karticom. Besplatno otkazivanje do 48 sati prije degustacije."
+      },
+      {
+        "title": "Upoznajte vinara",
+        "text": "Adresu i upute dobivate u vaučeru, a nakon posjeta ocijenite vinariju."
+      }
     ]
   },
   "forWineries": {
@@ -37,5 +60,96 @@
     "comingSoon": "Profil, kalendar i rezervacije pojavit će se ovdje u sljedećim fazama izrade.",
     "signOut": "Odjava"
   },
-  "footer": { "adultsOnly": "Degustacije su samo za goste starije od 18 godina.", "rights": "Cellar Hop Croatia" }
+  "footer": {
+    "adultsOnly": "Degustacije su samo za goste starije od 18 godina.",
+    "rights": "Cellar Hop Croatia"
+  },
+  "catalog": {
+    "title": "Vinarije koje možete posjetiti",
+    "count": "Vinarija: {n}",
+    "sampleNotice": "Probna verzija s primjerima. Vinarije označene s Demo su izmišljene.",
+    "filters": {
+      "title": "Filteri",
+      "region": "Regija",
+      "anyRegion": "Cijela Hrvatska",
+      "place": "U blizini",
+      "anyPlace": "Bilo gdje",
+      "radius": "Udaljenost do",
+      "grape": "Sorta",
+      "anyGrape": "Sve sorte",
+      "guests": "Gosti",
+      "food": "Uključena hrana",
+      "wheelchair": "Pristup za invalide",
+      "language": "Jezik degustacije",
+      "anyLanguage": "Svi jezici",
+      "reset": "Poništi filtere",
+      "show": "Prikaži rezultate"
+    },
+    "sort": {
+      "label": "Poredak",
+      "recommended": "Preporučeno",
+      "priceLow": "Cijena: od najniže",
+      "priceHigh": "Cijena: od najviše",
+      "rating": "Ocjena"
+    },
+    "empty": "Još nema vinarije za ove filtere. Probajte šire područje ili manje filtera.",
+    "card": {
+      "from": "od",
+      "perPerson": "po osobi",
+      "minutes": "{n} min",
+      "food": "Uključena hrana",
+      "newListing": "Novo",
+      "responds": "Obično odgovara unutar {t}",
+      "km": "{n} km"
+    },
+    "browseBy": {
+      "regions": "Vinske regije",
+      "grapes": "Sorte",
+      "places": "Popularna mjesta"
+    },
+    "colors": {
+      "white": "Bijela",
+      "rose": "Rosé",
+      "red": "Crna",
+      "orange": "Narančasta",
+      "sparkling": "Pjenušava",
+      "dessert": "Desertna"
+    },
+    "map": "Karta"
+  },
+  "winery": {
+    "about": "O vinariji",
+    "experiences": "Degustacije",
+    "wines": "Vina na degustaciji",
+    "languages": "Jezici",
+    "guests": "{min}–{max} gostiju",
+    "duration": "{n} min",
+    "foodIncluded": "Uključena hrana",
+    "bookingMode": {
+      "instant": "Trenutna rezervacija",
+      "request": "Rezervacija na upit",
+      "hybrid": "Trenutna rezervacija od {n} dana unaprijed"
+    },
+    "facilities": {
+      "title": "Dobro je znati",
+      "wheelchair": "Pristup za invalide",
+      "parking": "Besplatan parking",
+      "shop": "Prodaja vina"
+    },
+    "responseTime": "Prosječno vrijeme odgovora: {t}",
+    "exactAddress": "Točna adresa i upute nalaze se u vaučeru nakon rezervacije.",
+    "book": "Rezerviraj",
+    "bookingsOpen": "Rezervacije od travnja 2027.",
+    "backToList": "Sve vinarije",
+    "noReviews": "Još nema recenzija",
+    "reviews": "Recenzija: {n}",
+    "founded": "Osnovana {y}."
+  },
+  "languageNames": {
+    "en": "engleski",
+    "de": "njemački",
+    "hr": "hrvatski",
+    "it": "talijanski",
+    "fr": "francuski"
+  }
 }

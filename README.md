@@ -11,7 +11,7 @@ Bez Supabase podataka stranica se otvara, a prijava javlja da nije postavljena.
 
 ## Postavljanje Supabasea (jednom)
 1. Novi projekt u EU regiji (Frankfurt).
-2. SQL Editor: pokreni `supabase/migrations/20261213000000_init.sql`, zatim `supabase/seed.sql`.
+2. SQL Editor: pokreni redom sve datoteke iz `supabase/migrations/`, zatim `supabase/seed.sql`.
 3. Authentication → URL Configuration: Site URL = adresa stranice, Redirect URLs dodaj `https://TVOJA-ADRESA/auth/confirm` i `http://localhost:3000/auth/confirm`.
 4. Authentication → Users → Invite user: pozovi sebe e-mailom. Samopotpisivanje je isključeno, vinare poziva administrator.
 5. Postavi se za administratora u SQL Editoru:

@@ -7,6 +7,8 @@ const pagesBasePath = process.env.PAGES_BASE_PATH;
 // Cache Components is intentionally off in phase 0: almost every page here
 // reads the Supabase session cookie. Revisit once the public catalog exists.
 const nextConfig: NextConfig = {
+  // Plain <a> links built outside next/link (map popups) need the base path too.
+  env: { NEXT_PUBLIC_BASE_PATH: pagesBasePath ?? "" },
   turbopack: {
     rules: {
       "*.css": {

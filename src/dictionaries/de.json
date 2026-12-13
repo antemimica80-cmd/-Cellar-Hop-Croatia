@@ -3,18 +3,41 @@
     "title": "Cellar Hop Croatia – Weinproben in kroatischen Weingütern buchen",
     "description": "Weingut finden, Termin wählen, online bezahlen. Weinproben von Istrien bis Pelješac, direkt bei den Winzern."
   },
-  "nav": { "wineries": "Weingüter", "howItWorks": "So funktioniert's", "forWineries": "Für Weingüter", "login": "Login für Weingüter" },
+  "nav": {
+    "wineries": "Weingüter",
+    "howItWorks": "So funktioniert's",
+    "forWineries": "Für Weingüter",
+    "login": "Login für Weingüter"
+  },
   "home": {
     "title": "Weinproben in Kroatiens Weingütern buchen",
     "subtitle": "Von Istrien bis Pelješac: Weingut wählen, Termin aussuchen und online bezahlen. Der Winzer erwartet Sie.",
-    "search": { "region": "Region", "anyRegion": "Ganz Kroatien", "date": "Datum", "guests": "Gäste", "submit": "Suchen" },
+    "search": {
+      "region": "Region",
+      "anyRegion": "Ganz Kroatien",
+      "date": "Datum",
+      "guests": "Gäste",
+      "submit": "Suchen"
+    },
     "comingSoon": "Buchungen sind ab April 2027 möglich. Die ersten Weingüter sind schon dabei.",
     "stepsTitle": "So funktioniert's",
     "steps": [
-      { "title": "Weinprobe finden", "text": "Suchen Sie nach Region, Rebsorte oder Ihrem Urlaubsort." },
-      { "title": "Buchen oder anfragen", "text": "Sofort buchen oder eine Anfrage an mehrere Weingüter senden und die erste Zusage nehmen." },
-      { "title": "Sicher bezahlen", "text": "Bezahlung per Karte. Kostenlose Stornierung bis 48 Stunden vor der Weinprobe." },
-      { "title": "Den Winzer treffen", "text": "Adresse und Anfahrt stehen in Ihrem Gutschein. Danach bewerten Sie Ihren Besuch." }
+      {
+        "title": "Weinprobe finden",
+        "text": "Suchen Sie nach Region, Rebsorte oder Ihrem Urlaubsort."
+      },
+      {
+        "title": "Buchen oder anfragen",
+        "text": "Sofort buchen oder eine Anfrage an mehrere Weingüter senden und die erste Zusage nehmen."
+      },
+      {
+        "title": "Sicher bezahlen",
+        "text": "Bezahlung per Karte. Kostenlose Stornierung bis 48 Stunden vor der Weinprobe."
+      },
+      {
+        "title": "Den Winzer treffen",
+        "text": "Adresse und Anfahrt stehen in Ihrem Gutschein. Danach bewerten Sie Ihren Besuch."
+      }
     ]
   },
   "forWineries": {
@@ -37,5 +60,96 @@
     "comingSoon": "Profil, Kalender und Buchungen erscheinen hier in den nächsten Ausbaustufen.",
     "signOut": "Abmelden"
   },
-  "footer": { "adultsOnly": "Weinproben nur für Gäste ab 18 Jahren.", "rights": "Cellar Hop Croatia" }
+  "footer": {
+    "adultsOnly": "Weinproben nur für Gäste ab 18 Jahren.",
+    "rights": "Cellar Hop Croatia"
+  },
+  "catalog": {
+    "title": "Weingüter zum Besuchen",
+    "count": "{n} Weingüter",
+    "sampleNotice": "Vorschau mit Beispieleinträgen. Mit Demo markierte Weingüter sind fiktiv.",
+    "filters": {
+      "title": "Filter",
+      "region": "Region",
+      "anyRegion": "Ganz Kroatien",
+      "place": "In der Nähe von",
+      "anyPlace": "Überall",
+      "radius": "Umkreis",
+      "grape": "Rebsorte",
+      "anyGrape": "Alle Rebsorten",
+      "guests": "Gäste",
+      "food": "Mit Essen",
+      "wheelchair": "Rollstuhlgerecht",
+      "language": "Sprache der Weinprobe",
+      "anyLanguage": "Alle Sprachen",
+      "reset": "Filter zurücksetzen",
+      "show": "Ergebnisse anzeigen"
+    },
+    "sort": {
+      "label": "Sortieren",
+      "recommended": "Empfohlen",
+      "priceLow": "Preis aufsteigend",
+      "priceHigh": "Preis absteigend",
+      "rating": "Bewertung"
+    },
+    "empty": "Noch kein Weingut passt zu diesen Filtern. Versuchen Sie einen größeren Umkreis oder weniger Filter.",
+    "card": {
+      "from": "ab",
+      "perPerson": "pro Person",
+      "minutes": "{n} Min.",
+      "food": "Mit Essen",
+      "newListing": "Neu",
+      "responds": "Antwortet meist innerhalb von {t}",
+      "km": "{n} km"
+    },
+    "browseBy": {
+      "regions": "Weinregionen",
+      "grapes": "Rebsorten",
+      "places": "Beliebte Orte"
+    },
+    "colors": {
+      "white": "Weiß",
+      "rose": "Rosé",
+      "red": "Rot",
+      "orange": "Orange",
+      "sparkling": "Schaumwein",
+      "dessert": "Dessertwein"
+    },
+    "map": "Karte"
+  },
+  "winery": {
+    "about": "Über das Weingut",
+    "experiences": "Weinproben",
+    "wines": "Ausgeschenkte Weine",
+    "languages": "Sprachen",
+    "guests": "{min}–{max} Gäste",
+    "duration": "{n} Min.",
+    "foodIncluded": "Mit Essen",
+    "bookingMode": {
+      "instant": "Sofort buchbar",
+      "request": "Buchung auf Anfrage",
+      "hybrid": "Sofort buchbar ab {n} Tagen im Voraus"
+    },
+    "facilities": {
+      "title": "Gut zu wissen",
+      "wheelchair": "Rollstuhlgerecht",
+      "parking": "Kostenlose Parkplätze",
+      "shop": "Weinverkauf"
+    },
+    "responseTime": "Durchschnittliche Antwortzeit: {t}",
+    "exactAddress": "Genaue Adresse und Anfahrt finden Sie in Ihrem Buchungsgutschein.",
+    "book": "Buchen",
+    "bookingsOpen": "Buchungen ab April 2027",
+    "backToList": "Alle Weingüter",
+    "noReviews": "Noch keine Bewertungen",
+    "reviews": "{n} Bewertungen",
+    "founded": "Gegründet {y}"
+  },
+  "languageNames": {
+    "en": "Englisch",
+    "de": "Deutsch",
+    "hr": "Kroatisch",
+    "it": "Italienisch",
+    "fr": "Französisch"
+  }
 }
