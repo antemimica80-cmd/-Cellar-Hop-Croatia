@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760"><rect width="1200" height="760" fill="#F1E2C9"/><g><g fill="#211710">
+      <path d="M178 354 Q330 330 492 344 Q610 355 738 345 Q850 336 1018 355 Q860 364 738 359 Q604 373 486 360 Q322 347 178 354Z"/>
+      <rect x="250" y="293" width="125" height="34" rx="15"/><rect x="389" y="293" width="132" height="34" rx="15"/>
+      <rect x="222" y="247" width="105" height="32" rx="14"/><rect x="342" y="247" width="154" height="32" rx="14"/>
+      <rect x="270" y="202" width="120" height="31" rx="14"/><rect x="405" y="202" width="102" height="31" rx="14"/>
+      <rect x="327" y="158" width="100" height="29" rx="13"/><rect x="440" y="158" width="75" height="29" rx="13"/>
+      <rect x="385" y="116" width="82" height="27" rx="12"/>
+      <!-- wine glass outline -->
+      <path d="M682 66 C670 137 682 209 733 254 C748 268 761 277 761 296 L761 337 L727 344 L807 344 L773 337 L773 296 C773 277 786 268 801 254 C852 209 864 137 852 66" fill="none" stroke="#211710" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M689 191 Q767 218 845 191 Q835 233 793 266 Q767 285 741 266 Q699 233 689 191Z" fill="#701D30"/>
+      <path d="M682 66 Q767 61 852 66" fill="none" stroke="#211710" stroke-width="13" stroke-linecap="round"/>
+    </g></g><text x="600" y="520" text-anchor="middle" font-family="DejaVu Serif" font-size="142" letter-spacing="-3" fill="#211710">Cellar Hop</text>
+        <path d="M220 590 H405 M795 590 H980" stroke="#211710" stroke-width="3"/>
+        <text x="600" y="606" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="34" letter-spacing="19" fill="#211710">CROATIA</text></svg>
