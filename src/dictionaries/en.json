@@ -341,5 +341,62 @@
     "fromWinery": "Winery",
     "fromYou": "You",
     "browse": "Browse other wineries"
+  },
+  "ui": {
+    "searchTitle": "Find a wine tasting",
+    "where": "Where",
+    "anywhere": "Anywhere in Croatia",
+    "anyDate": "Any date",
+    "guestOne": "1 guest",
+    "guestsN": "{n} guests",
+    "close": "Close",
+    "nearTown": "Near a town",
+    "region": "Wine region",
+    "date": "Date",
+    "guests": "Guests",
+    "search": "Search",
+    "privateTasting": "Private tasting",
+    "foodAndWine": "Food & wine",
+    "wineTasting": "Wine tasting",
+    "wineAndFood": "Wine + food",
+    "from": "From",
+    "foodIncluded": "Food included",
+    "perPerson": "per person",
+    "freeCancel": "Free cancellation up to 48 h",
+    "price": "Price",
+    "priceUpTo": "Up to {p}",
+    "priceFrom": "{p} and up",
+    "anyPrice": "Any price",
+    "withFood": "With food",
+    "private": "Private",
+    "clear": "Clear",
+    "tastingsOne": "1 tasting",
+    "tastingsN": "{n} tastings",
+    "empty": "No tastings match this search yet. Try another date or fewer filters.",
+    "showAll": "Show all tastings",
+    "resultsTitle": "Wine tastings in Croatia",
+    "allTastings": "All tastings",
+    "heroAlt": "Vineyards above the sea on the Pelješac peninsula",
+    "heroTitle": "Taste Croatia at the family table",
+    "heroText": "Book a tasting at a local family winery in a few taps.",
+    "byTown": "Tastings by town",
+    "popular": "Popular tastings",
+    "seeAll": "See all",
+    "whyTitle": "Why book with Cellar Hop",
+    "why": [
+      {
+        "title": "Free cancellation",
+        "text": "Cancel up to 48 hours before and pay nothing."
+      },
+      {
+        "title": "No booking fees",
+        "text": "The price you see is the price you pay, in euros."
+      },
+      {
+        "title": "Family wineries",
+        "text": "The people who make the wine pour it for you."
+      }
+    ],
+    "checkDates": "Check dates"
   }
 }

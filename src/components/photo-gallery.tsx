@@ -38,25 +38,14 @@ export function PhotoGallery({ photos, className = "" }: { photos: Photo[]; clas
       </div>
       {photos.length > 1 && (
         <>
-          <span className="absolute right-4 bottom-4 bg-cellar/80 px-3 py-1.5 text-[12px] tracking-[0.12em] text-ink">
+          <span className="absolute right-4 bottom-4 rounded-full bg-black/60 px-3 py-1 text-[12px] font-medium text-white">
             {index + 1} / {photos.length}
           </span>
-          <div className="absolute inset-x-0 bottom-5 flex justify-center gap-2">
-            {photos.map((p, i) => (
-              <button
-                key={p.url}
-                type="button"
-                onClick={() => go(i)}
-                aria-label={`${i + 1} / ${photos.length}`}
-                className={`h-1.5 transition-all ${i === index ? "w-6 bg-gold-light" : "w-1.5 bg-ink/60"}`}
-              />
-            ))}
-          </div>
           <button
             type="button"
             onClick={() => go(Math.max(0, index - 1))}
             aria-label="Previous photo"
-            className="absolute top-1/2 left-4 hidden size-11 -translate-y-1/2 items-center justify-center border border-gold-line bg-cellar/70 text-ink md:flex"
+            className="absolute top-1/2 left-4 hidden size-11 -translate-y-1/2 items-center justify-center rounded-full bg-white text-xl text-foreground shadow md:flex"
           >
             ‹
           </button>
@@ -64,7 +53,7 @@ export function PhotoGallery({ photos, className = "" }: { photos: Photo[]; clas
             type="button"
             onClick={() => go(Math.min(photos.length - 1, index + 1))}
             aria-label="Next photo"
-            className="absolute top-1/2 right-4 hidden size-11 -translate-y-1/2 items-center justify-center border border-gold-line bg-cellar/70 text-ink md:flex"
+            className="absolute top-1/2 right-4 hidden size-11 -translate-y-1/2 items-center justify-center rounded-full bg-white text-xl text-foreground shadow md:flex"
           >
             ›
           </button>

@@ -11,12 +11,12 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/tastings">
   const { lang } = await params;
   if (!hasLocale(lang)) return {};
   const dict = await getDictionary(lang);
-  return { title: `${dict.catalog.tastingsTitle} | Cellar Hop Croatia` };
+  return { title: `${dict.ui.resultsTitle} | Cellar Hop Croatia` };
 }
 
 export default async function TastingsPage({ params }: PageProps<"/[lang]/tastings">) {
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
   const [dict, catalog] = await Promise.all([getDictionary(lang), getCatalog()]);
-  return <CatalogPage catalog={catalog} lang={lang} dict={dict} title={dict.catalog.tastingsTitle} />;
+  return <CatalogPage catalog={catalog} lang={lang} dict={dict} />;
 }

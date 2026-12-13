@@ -341,5 +341,62 @@
     "fromWinery": "Vinarija",
     "fromYou": "Vi",
     "browse": "Pogledaj druge vinarije"
+  },
+  "ui": {
+    "searchTitle": "Pronađi degustaciju vina",
+    "where": "Gdje",
+    "anywhere": "Bilo gdje u Hrvatskoj",
+    "anyDate": "Bilo koji datum",
+    "guestOne": "1 gost",
+    "guestsN": "Gostiju: {n}",
+    "close": "Zatvori",
+    "nearTown": "U blizini grada",
+    "region": "Vinska regija",
+    "date": "Datum",
+    "guests": "Gosti",
+    "search": "Traži",
+    "privateTasting": "Privatna degustacija",
+    "foodAndWine": "Vino i hrana",
+    "wineTasting": "Degustacija vina",
+    "wineAndFood": "Vino + hrana",
+    "from": "Od",
+    "foodIncluded": "Uključena hrana",
+    "perPerson": "po osobi",
+    "freeCancel": "Besplatno otkazivanje do 48 h",
+    "price": "Cijena",
+    "priceUpTo": "Do {p}",
+    "priceFrom": "{p} i više",
+    "anyPrice": "Bilo koja cijena",
+    "withFood": "S hranom",
+    "private": "Privatno",
+    "clear": "Očisti",
+    "tastingsOne": "1 degustacija",
+    "tastingsN": "Degustacija: {n}",
+    "empty": "Nijedna degustacija ne odgovara ovoj pretrazi. Probaj drugi datum ili manje filtera.",
+    "showAll": "Prikaži sve degustacije",
+    "resultsTitle": "Degustacije vina u Hrvatskoj",
+    "allTastings": "Sve degustacije",
+    "heroAlt": "Vinogradi iznad mora na poluotoku Pelješcu",
+    "heroTitle": "Kušajte Hrvatsku za obiteljskim stolom",
+    "heroText": "Rezervirajte degustaciju u lokalnoj obiteljskoj vinariji u nekoliko klikova.",
+    "byTown": "Degustacije po gradovima",
+    "popular": "Popularne degustacije",
+    "seeAll": "Sve",
+    "whyTitle": "Zašto rezervirati preko Cellar Hopa",
+    "why": [
+      {
+        "title": "Besplatno otkazivanje",
+        "text": "Otkažite do 48 sati prije i ne plaćate ništa."
+      },
+      {
+        "title": "Bez naknade za rezervaciju",
+        "text": "Cijena koju vidite je cijena koju plaćate, u eurima."
+      },
+      {
+        "title": "Obiteljske vinarije",
+        "text": "Vino vam toče ljudi koji ga rade."
+      }
+    ],
+    "checkDates": "Provjeri termine"
   }
 }
