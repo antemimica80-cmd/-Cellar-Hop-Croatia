@@ -192,7 +192,16 @@
     ],
     "checkAvailability": "Check availability",
     "payNote": "You pay in euros. Dollar amounts are approximate.",
-    "aboutGrapes": "The grapes, simply explained"
+    "aboutGrapes": "The grapes, simply explained",
+    "availability": {
+      "title": "Pick a date",
+      "guests": "Guests",
+      "noDates": "No open dates in the next three weeks. Send the winery a request and they will suggest a time.",
+      "times": "Available times",
+      "left": "{n} left",
+      "selected": "{when} for {n} guests",
+      "localTime": "Times are local Croatian time."
+    }
   },
   "languageNames": {
     "en": "English",

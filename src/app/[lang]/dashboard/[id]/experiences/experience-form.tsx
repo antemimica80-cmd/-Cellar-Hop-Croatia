@@ -75,6 +75,9 @@ export function ExperienceForm({
             <option value="hybrid">Hibridno: trenutno samo ako je termin dovoljno unaprijed</option>
           </Select>
         </Field>
+        <Field label="Najkraće vrijeme prije termina (sati)" hint="Gosti s kruzera često rezerviraju dan prije. 12 sati je dobar početak.">
+          <Text name="min_notice_hours" type="number" min={0} max={168} defaultValue={v("min_notice_hours", 12)} />
+        </Field>
         <Field label="Hibridno: trenutna rezervacija od koliko dana unaprijed">
           <Text name="instant_after_days" type="number" min={0} max={60} defaultValue={v("instant_after_days", 2)} />
         </Field>
