@@ -4,10 +4,12 @@
     "description": "Taste Plavac Mali above the Adriatic, hosted by the family who makes it. Clear prices, what's included, and free cancellation up to 48 hours before."
   },
   "nav": {
-    "wineries": "Wineries",
+    "wineries": "Tastings",
+    "croatianWine": "Croatian wine",
     "howItWorks": "How it works",
     "forWineries": "For wineries",
-    "login": "Winery login"
+    "login": "Winery login",
+    "menu": "Menu"
   },
   "home": {
     "title": "Taste Croatia where the wine is made",
@@ -86,7 +88,8 @@
   "footer": {
     "adultsOnly": "Wine tastings are for guests aged 18 and over.",
     "rights": "Cellar Hop Croatia",
-    "tagline": "Wine tastings with Croatian winemaking families, from Istria to Pelješac."
+    "tagline": "Wine tastings with the families who make Croatian wine, from Istria to Pelješac.",
+    "visit": "Visit"
   },
   "catalog": {
     "title": "Wineries you can visit",

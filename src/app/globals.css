@@ -27,7 +27,34 @@
   --color-sea: #1d5f74;
   --color-stone: #e9dcc6;
   --font-sans: var(--font-inter);
-  --font-display: var(--font-fraunces);
+  --font-display: var(--font-cormorant);
+  --font-body: var(--font-tenor);
+
+  /*
+   * Cellar Hop design system v1 ("Stone & Wine"): a warm near-black cellar,
+   * wine red, gold lines and limestone for contrast. Pairs checked for WCAG AA.
+   */
+  --color-cellar: #190c0f;
+  --color-cellar-2: #24121a;
+  --color-vino: #4b1621;
+  --color-vino-light: #6e2331;
+  --color-gold: #bf9b5f;
+  --color-gold-light: #dcc08b;
+  --color-ink: #f4ede2;
+  --color-ink-muted: #bfae9f;
+  --color-limestone: #e7ddcc;
+  --color-limestone-ink: #2b1a16;
+  --color-brass: #6f5220;
+  --color-gold-line: rgb(191 155 95 / 0.32);
+}
+
+/* Small uppercase label above headings. */
+@utility eyebrow {
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  line-height: 1;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
 }
 
 body {

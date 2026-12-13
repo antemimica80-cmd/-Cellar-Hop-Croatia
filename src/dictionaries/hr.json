@@ -4,10 +4,12 @@
     "description": "Kušajte Plavac mali iznad Jadrana, uz obitelj koja ga proizvodi. Jasne cijene, jasno što je uključeno i besplatno otkazivanje do 48 sati prije."
   },
   "nav": {
-    "wineries": "Vinarije",
+    "wineries": "Degustacije",
+    "croatianWine": "Hrvatsko vino",
     "howItWorks": "Kako radi",
     "forWineries": "Za vinarije",
-    "login": "Prijava za vinarije"
+    "login": "Prijava za vinarije",
+    "menu": "Izbornik"
   },
   "home": {
     "title": "Kušajte Hrvatsku ondje gdje vino nastaje",
@@ -86,7 +88,8 @@
   "footer": {
     "adultsOnly": "Degustacije su samo za goste starije od 18 godina.",
     "rights": "Cellar Hop Croatia",
-    "tagline": "Degustacije u hrvatskim obiteljskim vinarijama, od Istre do Pelješca."
+    "tagline": "Degustacije u hrvatskim obiteljskim vinarijama, od Istre do Pelješca.",
+    "visit": "Posjet"
   },
   "catalog": {
     "title": "Vinarije koje možete posjetiti",
