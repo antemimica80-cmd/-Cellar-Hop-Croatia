@@ -52,6 +52,14 @@ const grapes: Grape[] = [
   { slug: "muskat-momjanski", name: "Muškat momjanski", color: "white" },
 ];
 
+/** Same opening hours on the given ISO weekdays, no closed days, nothing booked yet. */
+const weekly = (days: number[], start: string, end: string, every: number, capacity: number): Experience["schedule"] => ({
+  rules: days.map((weekday) => ({ weekday, start, end, every, capacity, validFrom: null, validTo: null })),
+  blockedDays: [],
+  booked: {},
+  minNoticeHours: 12,
+});
+
 const exp = (e: Partial<Experience> & Pick<Experience, "slug" | "title" | "priceCents" | "durationMinutes">): Experience => ({
   description: null,
   minGuests: 2,
@@ -65,6 +73,7 @@ const exp = (e: Partial<Experience> & Pick<Experience, "slug" | "title" | "price
   privateAvailable: false,
   transferAvailable: false,
   transferNote: null,
+  schedule: weekly([2, 3, 4, 5, 6], "10:00", "18:00", 120, 12),
   ...e,
 });
 
@@ -211,6 +220,7 @@ const wineries: Winery[] = [
         instantAfterDays: 3,
         privateAvailable: true,
         transferAvailable: true,
+        schedule: weekly([1, 2, 3, 4, 5, 6, 7], "17:30", "20:30", 60, 16),
         transferNote: L("Pickup from Hvar Town harbor, €15 per person", "Abholung am Hafen von Hvar-Stadt, 15 € pro Person", "Prijevoz iz luke grada Hvara, 15 € po osobi"),
         includes: L(
           "4 wines on a stone terrace above the sea\nLocal olive oil, cheese and bread\nSunset view",

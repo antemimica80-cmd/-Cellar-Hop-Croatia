@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { AvailabilityPicker } from "@/components/availability-picker";
 import { Landscape } from "@/components/landscape";
 import { WineryMap } from "@/components/winery-map";
 import { grapeGuide } from "@/data/grape-guide";
@@ -94,6 +95,14 @@ function ExperienceCard({ e, lang, dict }: { e: Experience; lang: Lang; dict: Di
         <span className="font-semibold">{w.languages}: </span>
         {e.languages.map((l) => dict.languageNames[l as keyof Dictionary["languageNames"]] ?? l).join(", ")}
       </p>
+      <AvailabilityPicker
+        schedule={e.schedule}
+        durationMinutes={e.durationMinutes}
+        minGuests={e.minGuests}
+        maxGuests={e.maxGuests}
+        lang={lang}
+        dict={dict}
+      />
       <div className="mt-4 flex flex-wrap items-center gap-3 border-t border-line pt-4">
         <button type="button" disabled className="min-h-12 rounded-xl bg-wine px-6 font-semibold text-white opacity-60">
           {w.book}
@@ -194,8 +203,8 @@ export default async function WineryPage({ params }: PageProps<"/[lang]/wineries
           </div>
         )}
 
-        <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_340px]">
-          <div className="flex flex-col gap-12">
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1fr)_340px]">
+          <div className="flex min-w-0 flex-col gap-12">
             <section id="tastings" className="scroll-mt-20">
               <h2 className="font-display text-3xl font-semibold">{w.experiences}</h2>
               <div className="mt-4 flex flex-col gap-5">

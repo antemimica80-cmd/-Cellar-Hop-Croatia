@@ -165,6 +165,7 @@ export async function saveExperience(fd: FormData) {
     languages: languages.length ? languages : ["en"],
     booking_mode: String(fd.get("booking_mode") ?? "request"),
     instant_after_days: num(fd, "instant_after_days") ?? 2,
+    min_notice_hours: Math.min(168, Math.max(0, num(fd, "min_notice_hours") ?? 12)),
     is_active: bool(fd, "is_active"),
     includes_en: str(fd, "includes_en"),
     includes_de: str(fd, "includes_de"),
@@ -321,4 +322,81 @@ export async function removeMember(fd: FormData) {
     .eq("user_id", String(fd.get("user_id")));
   fail(fd, `/${wineryId}/access`, error);
   done(fd, `/${wineryId}/access`, "deleted");
+}
+
+// ---------------------------------------------------------------------------
+// Opening hours and closed days
+// ---------------------------------------------------------------------------
+
+const TIME = /^([01]\d|2[0-3]):[0-5]\d$/;
+
+export async function addAvailability(fd: FormData) {
+  const { supabase } = await session();
+  const wineryId = String(fd.get("winery_id"));
+  const back = `/${wineryId}/availability`;
+  const experienceIds = fd.getAll("experience_id").map(String);
+  const weekdays = fd.getAll("weekday").map(Number).filter((d) => d >= 1 && d <= 7);
+  const start = str(fd, "start_time");
+  const end = str(fd, "end_time");
+  const every = num(fd, "slot_every_minutes");
+  const capacity = num(fd, "capacity");
+  if (!experienceIds.length || !weekdays.length || !start || !end || !TIME.test(start) || !TIME.test(end) || start >= end) {
+    return fail(fd, back, { message: "Odaberite degustaciju, dane i ispravno vrijeme (početak prije kraja)." });
+  }
+  if (!every || every < 15 || !capacity || capacity < 1) {
+    return fail(fd, back, { message: "Razmak između termina mora biti barem 15 minuta, a broj mjesta barem 1." });
+  }
+  const validFrom = str(fd, "valid_from");
+  const validTo = str(fd, "valid_to");
+  if (validFrom && validTo && validFrom > validTo) return fail(fd, back, { message: "Datum \"od\" mora biti prije datuma \"do\"." });
+  const rows = experienceIds.flatMap((experience_id) =>
+    weekdays.map((weekday) => ({
+      experience_id,
+      weekday,
+      start_time: start,
+      end_time: end,
+      slot_every_minutes: Math.round(every),
+      capacity: Math.round(capacity),
+      valid_from: validFrom,
+      valid_to: validTo,
+    })),
+  );
+  const { error } = await supabase.from("availability_rules").insert(rows);
+  fail(fd, back, error);
+  done(fd, back);
+}
+
+export async function deleteAvailability(fd: FormData) {
+  const { supabase } = await session();
+  const wineryId = String(fd.get("winery_id"));
+  const { error } = await supabase.from("availability_rules").delete().eq("id", Number(fd.get("rule_id")));
+  fail(fd, `/${wineryId}/availability`, error);
+  done(fd, `/${wineryId}/availability`, "deleted");
+}
+
+export async function addBlockedDates(fd: FormData) {
+  const { supabase } = await session();
+  const wineryId = String(fd.get("winery_id"));
+  const back = `/${wineryId}/availability`;
+  const from = str(fd, "from");
+  const to = str(fd, "to") ?? from;
+  if (!from || !to || from > to) return fail(fd, back, { message: "Upišite datum (ili raspon od–do)." });
+  const days: string[] = [];
+  for (let d = new Date(`${from}T00:00:00Z`); d <= new Date(`${to}T00:00:00Z`) && days.length < 120; d.setUTCDate(d.getUTCDate() + 1)) {
+    days.push(d.toISOString().slice(0, 10));
+  }
+  const experienceId = str(fd, "experience_id");
+  const { error } = await supabase
+    .from("blocked_dates")
+    .insert(days.map((day) => ({ winery_id: wineryId, experience_id: experienceId, day, reason: str(fd, "reason") })));
+  fail(fd, back, error);
+  done(fd, back);
+}
+
+export async function deleteBlockedDate(fd: FormData) {
+  const { supabase } = await session();
+  const wineryId = String(fd.get("winery_id"));
+  const { error } = await supabase.from("blocked_dates").delete().eq("id", Number(fd.get("blocked_id")));
+  fail(fd, `/${wineryId}/availability`, error);
+  done(fd, `/${wineryId}/availability`, "deleted");
 }
