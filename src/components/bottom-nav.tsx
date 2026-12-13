@@ -12,7 +12,7 @@ type Option = { value: string; label: string };
 /**
  * Phone-only tab bar fixed to the bottom of the screen, with a raised search button in the middle.
  * Search opens a sheet with Where, When and Who that leads to the tasting list.
- * Hidden in the winery dashboard and on the login page.
+ * Hidden in the winery dashboard, on the login page and on winery pages.
  */
 export function BottomNav({
   lang,
@@ -38,7 +38,8 @@ export function BottomNav({
     };
   }, [open]);
 
-  if (/\/(dashboard|login)(\/|$)/.test(pathname)) return null;
+  // The winery page has its own section bar; the dashboard and login have none.
+  if (/\/(dashboard|login)(\/|$)|\/wineries\/[^/]+/.test(pathname)) return null;
 
   const n = dict.nav;
   const f = dict.catalog.filters;

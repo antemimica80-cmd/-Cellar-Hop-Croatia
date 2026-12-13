@@ -282,7 +282,26 @@
         "too_many": "Sie haben in der letzten Stunde mehrere Anfragen gesendet. Bitte später erneut versuchen.",
         "generic": "Etwas ist schiefgelaufen. Bitte erneut versuchen."
       }
-    }
+    },
+    "newOnCellarHop": "Neu bei Cellar Hop",
+    "wellReviewed": "Gut bewertet",
+    "ratingLabel": "Bewertung",
+    "reviewsLabel": "Bewertungen",
+    "tastingsAvailable": "{n} Weinproben verfügbar",
+    "tastingOne": "1 Weinprobe verfügbar",
+    "wineTypes": "Weinarten",
+    "grapeVarieties": "Rebsorten",
+    "verifiedHost": "Von der Familie geführt",
+    "showAll": "Alle Fotos",
+    "tabs": {
+      "about": "Über",
+      "tastings": "Weinproben",
+      "book": "Buchen",
+      "location": "Anfahrt",
+      "reviews": "Bewertungen"
+    },
+    "priceRange": "Weinproben {a}–{b}",
+    "writeReview": "Schon da gewesen? Nach Ihrer Buchung können Sie bewerten."
   },
   "languageNames": {
     "en": "Englisch",

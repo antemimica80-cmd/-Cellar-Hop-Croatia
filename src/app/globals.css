@@ -72,3 +72,32 @@ body {
     opacity 1.3s ease,
     transform 1.3s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
+
+/* Older light components (availability picker, request form) placed on the dark design:
+   remap their colors and drop the rounded corners inside this wrapper. */
+.theme-dark {
+  --background: var(--color-cellar);
+  --foreground: var(--color-ink);
+  --panel: var(--color-cellar);
+  --muted: var(--color-ink-muted);
+  --line: var(--color-gold-line);
+  --radius-lg: 0;
+  --radius-xl: 0;
+  --radius-2xl: 0;
+  color-scheme: dark;
+}
+.theme-dark .bg-wine {
+  background-color: var(--color-vino-light);
+  border: 1px solid var(--color-gold);
+  letter-spacing: 0.04em;
+}
+.theme-dark .text-olive,
+.theme-dark .text-sea {
+  color: var(--color-gold-light);
+}
+.theme-dark .border-olive\/40 {
+  border-color: var(--color-gold-line);
+}
+.theme-dark .text-red-700 {
+  color: #f0a8a0;
+}

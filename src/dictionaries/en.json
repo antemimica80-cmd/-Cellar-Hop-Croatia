@@ -282,7 +282,26 @@
         "too_many": "You have sent several requests in the last hour. Please try again later.",
         "generic": "Something went wrong. Please try again."
       }
-    }
+    },
+    "newOnCellarHop": "New on Cellar Hop",
+    "wellReviewed": "Well reviewed",
+    "ratingLabel": "Rating",
+    "reviewsLabel": "Reviews",
+    "tastingsAvailable": "{n} tastings available",
+    "tastingOne": "1 tasting available",
+    "wineTypes": "Wine types",
+    "grapeVarieties": "Grape varieties",
+    "verifiedHost": "Hosted by the family",
+    "showAll": "Show all photos",
+    "tabs": {
+      "about": "About",
+      "tastings": "Tastings",
+      "book": "Book",
+      "location": "Location",
+      "reviews": "Reviews"
+    },
+    "priceRange": "Tastings {a}–{b}",
+    "writeReview": "Visited? You can review after your booking."
   },
   "languageNames": {
     "en": "English",
