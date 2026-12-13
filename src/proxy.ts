@@ -30,6 +30,13 @@ export async function proxy(request: NextRequest) {
     return NextResponse.redirect(url);
   }
 
+  // German was dropped (English and Croatian only): send old /de links to English.
+  if (pathname === "/de" || pathname.startsWith("/de/")) {
+    const url = request.nextUrl.clone();
+    url.pathname = `/en${pathname.slice(3)}`;
+    return NextResponse.redirect(url, 308);
+  }
+
   if (!hasLocale && !pathname.startsWith("/auth/")) {
     const url = request.nextUrl.clone();
     url.pathname = `/${preferredLocale(request)}${pathname === "/" ? "" : pathname}`;

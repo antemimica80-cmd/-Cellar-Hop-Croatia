@@ -12,7 +12,7 @@ The approved spec is the source of truth: https://claude.ai/artifact/JojApY6ux4R
 - Hosting: Vercel. DB: Supabase project `woqqschvwssunlzzdmzn`, region West EU (Ireland, eu-west-1). Migrations deploy from main via `.github/workflows/supabase-migrations.yml`.
 
 ## Conventions
-- Every page lives under `src/app/[lang]/`; locales `en`, `de`, `hr` (default `en`). UI strings live in `src/dictionaries/*.json`, all three files must keep the same keys. Guest copy is English and German first; winery and admin UI is Croatian.
+- Every page lives under `src/app/[lang]/`; locales `en` and `hr` only (default `en`; German was dropped on 13 Dec 2026, `/de` redirects to `/en`). UI strings live in `src/dictionaries/*.json`, both files must keep the same keys. Guest copy is English first; winery and admin UI is Croatian. Guest design is light and simple (white, one wine accent, Inter): home with one search, results with four filters, winery page with a sticky book button.
 - Money is integer euro cents. Commission is basis points on the winery (`commission_bps`, 1200 to 1500). Guests never pay a service fee.
 - Decided rules: payout 24 h after the tasting, free guest cancellation up to 48 h before, booking possible without a guest account, everyone 18+.
 - The exact winery address and contacts live in `winery_private` and are shown only in a paid voucher.

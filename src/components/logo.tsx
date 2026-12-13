@@ -24,16 +24,12 @@ export function LogoMark({ className = "", wine = "#701D30" }: { className?: str
   );
 }
 
-// Horizontal lockup for the header and footer: mark, then the wordmark set in Cormorant Garamond.
-export function Logo({ tone = "dark" }: { tone?: "dark" | "light" }) {
-  const onDark = tone === "dark";
+// Horizontal lockup for the header and footer: the mark, then the wordmark.
+export function Logo() {
   return (
-    <span className={`inline-flex items-center gap-3 leading-none ${onDark ? "text-[#E9D1AA]" : "text-[#17110E]"}`}>
-      <LogoMark className="h-10 w-auto sm:h-11" />
-      <span className="flex flex-col">
-        <span className="font-display text-[26px] font-medium sm:text-[29px]">Cellar Hop</span>
-        <span className="mt-1.5 pl-[0.1em] font-body text-[9px] tracking-[0.55em]">CROATIA</span>
-      </span>
+    <span className="inline-flex items-center gap-2 leading-none text-foreground">
+      <LogoMark className="h-7 w-auto" />
+      <span className="text-[18px] font-bold tracking-tight">Cellar Hop</span>
     </span>
   );
 }

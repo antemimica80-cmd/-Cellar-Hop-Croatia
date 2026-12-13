@@ -1,16 +1,15 @@
 @import "tailwindcss";
 
 /*
- * Warm Dalmatian palette: limestone, terracotta roof tiles, olive and vine leaves,
- * the Adriatic, and deep Plavac Mali red. One light theme on purpose: the brand
- * should feel like sunlit stone on every phone, including ones set to dark mode.
+ * Light, airy booking look (Ante, 13 Dec 2026): white background, one wine accent,
+ * big photos, clear cards. Inter everywhere. One light theme on purpose.
  */
 :root {
-  --background: #faf6ef;
-  --foreground: #2b211c;
-  --muted: #6e6056;
-  --panel: #f2eadd;
-  --line: #e3d7c5;
+  --background: #ffffff;
+  --foreground: #1d1d1f;
+  --muted: #6b6b70;
+  --panel: #f6f5f3;
+  --line: #e6e6e8;
   color-scheme: light;
 }
 
@@ -20,41 +19,17 @@
   --color-muted: var(--muted);
   --color-panel: var(--panel);
   --color-line: var(--line);
-  --color-wine: #6b1f2e;
-  --color-wine-light: #8c2f40;
+  --color-wine: #7a2233;
+  --color-wine-light: #93304a;
+  --color-wine-50: #f8eef0;
+  --color-ok: #1a7f4b;
   --color-terracotta: #b4532a;
-  --color-olive: #5f6b3c;
+  --color-olive: #1a7f4b;
   --color-sea: #1d5f74;
-  --color-stone: #e9dcc6;
+  --color-stone: #efece7;
   --font-sans: var(--font-inter);
-  --font-display: var(--font-cormorant);
-  --font-body: var(--font-tenor);
-
-  /*
-   * Cellar Hop design system v1 ("Stone & Wine"): a warm near-black cellar,
-   * wine red, gold lines and limestone for contrast. Pairs checked for WCAG AA.
-   */
-  --color-cellar: #190c0f;
-  --color-cellar-2: #24121a;
-  --color-vino: #4b1621;
-  --color-vino-light: #6e2331;
-  --color-gold: #bf9b5f;
-  --color-gold-light: #dcc08b;
-  --color-ink: #f4ede2;
-  --color-ink-muted: #bfae9f;
-  --color-limestone: #e7ddcc;
-  --color-limestone-ink: #2b1a16;
-  --color-brass: #6f5220;
-  --color-gold-line: rgb(191 155 95 / 0.32);
-}
-
-/* Small uppercase label above headings. */
-@utility eyebrow {
-  font-family: var(--font-body);
-  font-size: 0.75rem;
-  line-height: 1;
-  letter-spacing: 0.26em;
-  text-transform: uppercase;
+  --font-display: var(--font-inter);
+  --font-body: var(--font-inter);
 }
 
 body {
@@ -62,42 +37,10 @@ body {
   color: var(--foreground);
 }
 
-/* Calm fade-up on scroll (design system: 1.3 s, 22 px). Only when JS opted in. */
-.reveal-on .reveal:not(.revealed) {
-  opacity: 0;
-  transform: translateY(22px);
+/* Horizontal card rows on phones: swipe, no scrollbar. */
+.no-scrollbar {
+  scrollbar-width: none;
 }
-.reveal-on .reveal {
-  transition:
-    opacity 1.3s ease,
-    transform 1.3s cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-
-/* Older light components (availability picker, request form) placed on the dark design:
-   remap their colors and drop the rounded corners inside this wrapper. */
-.theme-dark {
-  --background: var(--color-cellar);
-  --foreground: var(--color-ink);
-  --panel: var(--color-cellar);
-  --muted: var(--color-ink-muted);
-  --line: var(--color-gold-line);
-  --radius-lg: 0;
-  --radius-xl: 0;
-  --radius-2xl: 0;
-  color-scheme: dark;
-}
-.theme-dark .bg-wine {
-  background-color: var(--color-vino-light);
-  border: 1px solid var(--color-gold);
-  letter-spacing: 0.04em;
-}
-.theme-dark .text-olive,
-.theme-dark .text-sea {
-  color: var(--color-gold-light);
-}
-.theme-dark .border-olive\/40 {
-  border-color: var(--color-gold-line);
-}
-.theme-dark .text-red-700 {
-  color: #f0a8a0;
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
