@@ -16,3 +16,12 @@ Cijela odobrena specifikacija: https://claude.ai/artifact/JojApY6ux4RhwFB9SqXU2q
 - Isplata vinaru 24 h nakon degustacije.
 - Besplatno otkazivanje za gosta do 48 h prije termina.
 - Rezervacija moguća bez korisničkog računa gosta.
+
+## Gosti i dizajn (Ante, 13. 12. 2026.)
+- Gosti: većinom Amerikanci, zatim Britanci i ostali Europljani; mobitel, rezervacija dan-dva prije, kruzeri i kratki boravci (Dubrovnik, Split, Hvar).
+- Glavni jezik američki engleski; njemački i hrvatski kasnije. Cijene u eurima uz približan iznos u dolarima (`NEXT_PUBLIC_USD_PER_EUR`, zadano tečaj ECB-a 10. 12. 2026.: 1,0855).
+- Odmah vidljivo: recenzije, što je uključeno, trajanje, kako doći, prijevoz, privatna tura, otkazivanje (besplatno do 48 h).
+- Sorte objašnjene jednostavno (Plavac mali: Zinfandel mu je jedan od roditelja, DNK analiza UC Davis).
+- Osjećaj: premium, topao, autentičan obiteljski podrum, bez kiča. Kamen, suhozidi, terase iznad mora, konobe, bačve, zalazak. Fotografija nosi dizajn (do pravih fotografija: ilustracija).
+- Uzori: Airbnb Experiences, CellarPass, Tock, Winedering.
+- Polja u bazi: `experiences.includes_*`, `private_available`, `transfer_available`, `transfer_note_*`, `wineries.getting_there_*` (migracija 20261213120000).

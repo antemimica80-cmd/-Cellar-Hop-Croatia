@@ -3,7 +3,7 @@ import type { Catalog, Experience, Location, PopularPlace, Grape, Winery } from 
 // Preview data, used only when Supabase is not configured (local preview, GitHub Pages).
 // Locations, popular places and grapes mirror supabase/seed.sql; keep them in sync.
 // Wineries marked "Demo" are fictional. Vicelić offers follow its public listings;
-// durations are placeholders until the winery confirms them.
+// durations, inclusions and directions are placeholders until the winery confirms them.
 
 const L = (en: string, de: string, hr: string) => ({ en, de, hr });
 
@@ -61,6 +61,10 @@ const exp = (e: Partial<Experience> & Pick<Experience, "slug" | "title" | "price
   bookingMode: "request",
   instantAfterDays: 2,
   wines: [],
+  includes: null,
+  privateAvailable: false,
+  transferAvailable: false,
+  transferNote: null,
   ...e,
 });
 
@@ -75,6 +79,7 @@ const base = {
   ratingCount: 0,
   rankScore: 0,
   photos: [],
+  gettingThere: null,
 } satisfies Partial<Winery>;
 
 const wineries: Winery[] = [
@@ -93,6 +98,11 @@ const wineries: Winery[] = [
       "Ein Familienweingut in Potomje auf der Halbinsel Pelješac. Es bewirtschaftet die steilen Dingač-Hänge über dem Meer, wo der Plavac mali in voller Sonne reift.",
       "Obiteljska vinarija u Potomju na Pelješcu, s vinogradima na strmim padinama Dingača iznad mora, gdje Plavac mali dozrijeva na punom suncu.",
     ),
+    gettingThere: L(
+      "In the village of Potomje, in the middle of the Pelješac peninsula. Easiest by car or taxi; from Dubrovnik allow about 1 hour 45 minutes each way. We can help you arrange a driver.",
+      "Im Dorf Potomje, mitten auf der Halbinsel Pelješac. Am einfachsten mit dem Auto oder Taxi; ab Dubrovnik etwa 1 Stunde 45 Minuten pro Strecke. Wir helfen gern bei der Organisation eines Fahrers.",
+      "U selu Potomje, u sredini Pelješca. Najlakše automobilom ili taksijem; iz Dubrovnika oko 1 h 45 min u jednom smjeru. Možemo pomoći oko prijevoza.",
+    ),
     popularPlaceSlugs: ["korcula", "dubrovnik", "makarska"],
     grapeSlugs: ["plavac-mali"],
     experiences: [
@@ -102,6 +112,12 @@ const wineries: Winery[] = [
         priceCents: 8000,
         durationMinutes: 90,
         bookingMode: "request",
+        privateAvailable: true,
+        includes: L(
+          "Guided tasting with the family in the cellar\nWines from the Dingač slopes, including Plavac Mali\nThe story of Dingač, one of the first protected wine areas in Croatia",
+          "Geführte Weinprobe mit der Familie im Keller\nWeine von den Dingač-Hängen, darunter Plavac Mali\nDie Geschichte von Dingač, einer der ersten geschützten Weinlagen Kroatiens",
+          "Vođena degustacija s obitelji u podrumu\nVina s padina Dingača, uključujući Plavac mali\nPriča o Dingaču, jednom od prvih zaštićenih vinogorja u Hrvatskoj",
+        ),
         wines: [{ name: "Dingač", vintage: null, color: "red", grapeSlugs: ["plavac-mali"] }],
       }),
       exp({
@@ -111,6 +127,12 @@ const wineries: Winery[] = [
         durationMinutes: 180,
         foodIncluded: true,
         bookingMode: "request",
+        privateAvailable: true,
+        includes: L(
+          "Tasting of Dingač wines with the family\nHome-style Dalmatian lunch\nWater and coffee",
+          "Verkostung der Dingač-Weine mit der Familie\nDalmatinisches Mittagessen nach Hausart\nWasser und Kaffee",
+          "Degustacija vina Dingač s obitelji\nDomaći dalmatinski ručak\nVoda i kava",
+        ),
         wines: [{ name: "Dingač", vintage: null, color: "red", grapeSlugs: ["plavac-mali"] }],
       }),
     ],
@@ -140,6 +162,7 @@ const wineries: Winery[] = [
         durationMinutes: 75,
         bookingMode: "instant",
         languages: ["en", "de", "hr", "it"],
+        includes: L("5 wines\nCellar visit", "5 Weine\nKellerbesuch", "5 vina\nObilazak podruma"),
         wines: [
           { name: "Malvazija", vintage: 2025, color: "white", grapeSlugs: ["malvazija-istarska"] },
           { name: "Teran", vintage: 2023, color: "red", grapeSlugs: ["teran"] },
@@ -153,6 +176,12 @@ const wineries: Winery[] = [
         foodIncluded: true,
         bookingMode: "instant",
         languages: ["en", "de", "hr", "it"],
+        privateAvailable: true,
+        includes: L(
+          "5 wines\nIstrian platter: prosciutto, cheese, olive oil\nVineyard walk",
+          "5 Weine\nIstrische Platte: Pršut, Käse, Olivenöl\nSpaziergang durch den Weinberg",
+          "5 vina\nIstarska plata: pršut, sir, maslinovo ulje\nŠetnja vinogradom",
+        ),
       }),
     ],
   },
@@ -180,6 +209,14 @@ const wineries: Winery[] = [
         durationMinutes: 90,
         bookingMode: "hybrid",
         instantAfterDays: 3,
+        privateAvailable: true,
+        transferAvailable: true,
+        transferNote: L("Pickup from Hvar Town harbor, €15 per person", "Abholung am Hafen von Hvar-Stadt, 15 € pro Person", "Prijevoz iz luke grada Hvara, 15 € po osobi"),
+        includes: L(
+          "4 wines on a stone terrace above the sea\nLocal olive oil, cheese and bread\nSunset view",
+          "4 Weine auf einer Steinterrasse über dem Meer\nOlivenöl, Käse und Brot aus der Gegend\nBlick auf den Sonnenuntergang",
+          "4 vina na kamenoj terasi iznad mora\nDomaće maslinovo ulje, sir i kruh\nPogled na zalazak sunca",
+        ),
         wines: [
           { name: "Pošip", vintage: 2025, color: "white", grapeSlugs: ["posip"] },
           { name: "Plavac mali", vintage: 2022, color: "red", grapeSlugs: ["plavac-mali"] },

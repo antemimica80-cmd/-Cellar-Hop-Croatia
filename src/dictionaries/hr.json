@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "Cellar Hop Croatia – rezervirajte degustaciju u hrvatskim vinarijama",
-    "description": "Pronađite vinariju, odaberite termin i platite online. Degustacije od Istre do Pelješca, uz same vinare."
+    "title": "Cellar Hop Croatia | Rezervirajte degustacije u hrvatskim obiteljskim vinarijama",
+    "description": "Kušajte Plavac mali iznad Jadrana, uz obitelj koja ga proizvodi. Jasne cijene, jasno što je uključeno i besplatno otkazivanje do 48 sati prije."
   },
   "nav": {
     "wineries": "Vinarije",
@@ -10,39 +10,62 @@
     "login": "Prijava za vinarije"
   },
   "home": {
-    "title": "Rezervirajte degustaciju u hrvatskim vinarijama",
-    "subtitle": "Od Istre do Pelješca: odaberite vinariju, termin i platite online. Vinar vas očekuje.",
+    "title": "Kušajte Hrvatsku ondje gdje vino nastaje",
+    "subtitle": "Sjednite u kameni podrum iznad mora i kušajte vino s obitelji koja ga je napravila. Lako za rezervirati iz Dubrovnika, Splita ili Hvara, čak i s kruzera.",
     "search": {
       "region": "Regija",
       "anyRegion": "Cijela Hrvatska",
       "date": "Datum",
       "guests": "Gosti",
-      "submit": "Traži"
+      "submit": "Pronađi degustacije"
     },
-    "comingSoon": "Rezervacije se otvaraju u travnju 2027. Prve vinarije se upravo upisuju.",
-    "stepsTitle": "Kako radi",
+    "comingSoon": "Rezervacije kreću u travnju 2027. Prve obiteljske vinarije se upravo pridružuju.",
+    "stepsTitle": "Kako funkcionira",
     "steps": [
       {
-        "title": "Pronađite degustaciju",
-        "text": "Tražite po regiji, sorti ili mjestu u kojem ste smješteni."
+        "title": "Odaberite degustaciju",
+        "text": "Tražite po mjestu boravka, regiji ili sorti. Svaka ponuda pokazuje cijenu, trajanje i što je uključeno."
       },
       {
-        "title": "Rezervirajte ili pitajte",
-        "text": "Rezervirajte odmah ili pošaljite jedan upit na više vinarija i uzmite prvu potvrdu."
+        "title": "Rezervirajte ili pošaljite upit",
+        "text": "Rezervirajte odmah ili pošaljite jedan upit na više vinarija i uzmite prvi potvrdan odgovor."
       },
       {
         "title": "Platite sigurno",
-        "text": "Plaćanje karticom. Besplatno otkazivanje do 48 sati prije degustacije."
+        "text": "Platite karticom u eurima. Besplatno otkazivanje do 48 sati prije."
       },
       {
-        "title": "Upoznajte vinara",
-        "text": "Adresu i upute dobivate u vaučeru, a nakon posjeta ocijenite vinariju."
+        "title": "Upoznajte obitelj",
+        "text": "U vaučeru su točna adresa i upute. Nakon posjeta ocijenite iskustvo."
       }
-    ]
+    ],
+    "eyebrow": "Obiteljski vinski podrumi Hrvatske",
+    "stayingIn": "Boravite u",
+    "trust": [
+      {
+        "title": "Besplatno otkazivanje",
+        "text": "Otkažite do 48 sati prije degustacije i dobivate puni povrat novca."
+      },
+      {
+        "title": "Bez naknade za rezervaciju",
+        "text": "Plaćate točno prikazanu cijenu u eurima. Nema dodatnih naknada."
+      },
+      {
+        "title": "Sve jasno unaprijed",
+        "text": "Što je uključeno, koliko traje, kako doći i prave recenzije gostiju."
+      },
+      {
+        "title": "Domaćin je obitelj",
+        "text": "Mali obiteljski podrumi u kojima vino toči sam vinar."
+      }
+    ],
+    "grapesTitle": "Hrvatsko vino u 60 sekundi",
+    "grapesIntro": "U Hrvatskoj se vino radi više od 2000 godina, uglavnom od sorti kojih nema nigdje drugdje. Evo četiri za početak.",
+    "grapesMore": "Vinarije s {grape}"
   },
   "forWineries": {
     "title": "Za vinarije",
-    "text": "Upis je besplatan. Plaćate samo proviziju na odrađene degustacije, a novac vam stiže 24 sata nakon što gosti odu.",
+    "text": "Upis je besplatan. Proviziju plaćate samo za održane degustacije, a novac stiže 24 sata nakon što gosti odu.",
     "cta": "Prijava u račun vinarije"
   },
   "auth": {
@@ -62,7 +85,8 @@
   },
   "footer": {
     "adultsOnly": "Degustacije su samo za goste starije od 18 godina.",
-    "rights": "Cellar Hop Croatia"
+    "rights": "Cellar Hop Croatia",
+    "tagline": "Degustacije u hrvatskim obiteljskim vinarijama, od Istre do Pelješca."
   },
   "catalog": {
     "title": "Vinarije koje možete posjetiti",
@@ -83,7 +107,11 @@
       "language": "Jezik degustacije",
       "anyLanguage": "Svi jezici",
       "reset": "Poništi filtere",
-      "show": "Prikaži rezultate"
+      "show": "Prikaži rezultate",
+      "short": "Do 2 sata",
+      "private": "Moguća privatna degustacija",
+      "transfer": "Moguć prijevoz",
+      "shortHint": "Malo vremena ili ste s kruzera?"
     },
     "sort": {
       "label": "Poredak",
@@ -96,11 +124,13 @@
     "card": {
       "from": "od",
       "perPerson": "po osobi",
-      "minutes": "{n} min",
       "food": "Uključena hrana",
       "newListing": "Novo",
       "responds": "Obično odgovara unutar {t}",
-      "km": "{n} km"
+      "km": "{n} km",
+      "freeCancel": "Besplatno otkazivanje",
+      "private": "Privatno moguće",
+      "transfer": "Prijevoz moguć"
     },
     "browseBy": {
       "regions": "Vinske regije",
@@ -123,7 +153,6 @@
     "wines": "Vina na degustaciji",
     "languages": "Jezici",
     "guests": "{min}–{max} gostiju",
-    "duration": "{n} min",
     "foodIncluded": "Uključena hrana",
     "bookingMode": {
       "instant": "Trenutna rezervacija",
@@ -143,7 +172,27 @@
     "backToList": "Sve vinarije",
     "noReviews": "Još nema recenzija",
     "reviews": "Recenzija: {n}",
-    "founded": "Osnovana {y}."
+    "founded": "Osnovana {y}.",
+    "included": "Što je uključeno",
+    "privateTour": "Moguća privatna degustacija za vašu grupu",
+    "transfer": "Prijevoz se može dogovoriti",
+    "cancellation": {
+      "title": "Besplatno otkazivanje do 48 sati prije",
+      "text": "Planovi se mijenjaju. Otkažete li do 48 sati prije degustacije, dobivate puni povrat. Nakon toga vinarija se već pripremila za vas pa povrat nije moguć."
+    },
+    "gettingThere": "Kako doći",
+    "distanceFrom": "Oko {n} km zračne linije od {place}",
+    "reviewsTitle": "Recenzije gostiju",
+    "reviewsEmpty": "Ova vinarija je nova na Cellar Hopu i još nema recenzija. Nakon svakog posjeta gosti ocjenjuju četiri stvari:",
+    "reviewCategories": [
+      "Vino",
+      "Domaćin",
+      "Ambijent",
+      "Vrijednost za novac"
+    ],
+    "checkAvailability": "Provjeri termine",
+    "payNote": "Plaćate u eurima.",
+    "aboutGrapes": "Sorte, jednostavno objašnjeno"
   },
   "languageNames": {
     "en": "engleski",
@@ -151,5 +200,10 @@
     "hr": "hrvatski",
     "it": "talijanski",
     "fr": "francuski"
+  },
+  "grape": {
+    "taste": "Kakvog je okusa",
+    "like": "Za usporedbu",
+    "findWineries": "Vinarije s ovom sortom"
   }
 }

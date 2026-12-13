@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useMemo } from "react";
 import type { Catalog, Lang, Winery } from "@/lib/catalog-types";
-import { distanceKm, formatEuro, fromPriceCents, t } from "@/lib/catalog-types";
+import { approxUsd, distanceKm, formatEuro, fromPriceCents, t } from "@/lib/catalog-types";
 import { fill } from "@/lib/format";
 import type { Dictionary } from "@/lib/i18n-types";
 import { WineryCard } from "./winery-card";
@@ -40,6 +40,9 @@ export function WineryBrowser({
   const guests = Number(params.get("guests")) || 0;
   const food = params.get("food") === "1";
   const access = params.get("access") === "1";
+  const short = params.get("short") === "1";
+  const priv = params.get("private") === "1";
+  const transfer = params.get("transfer") === "1";
   const tlang = params.get("tlang") ?? "";
   const sort = params.get("sort") ?? "recommended";
 
@@ -74,6 +77,9 @@ export function WineryBrowser({
         if (guests && !w.experiences.some((e) => e.minGuests <= guests && guests <= e.maxGuests)) return false;
         if (food && !w.experiences.some((e) => e.foodIncluded)) return false;
         if (access && !w.wheelchairAccess) return false;
+        if (short && !w.experiences.some((e) => e.durationMinutes <= 120)) return false;
+        if (priv && !w.experiences.some((e) => e.privateAvailable)) return false;
+        if (transfer && !w.experiences.some((e) => e.transferAvailable)) return false;
         if (tlang && !w.experiences.some((e) => e.languages.includes(tlang))) return false;
         return true;
       });
@@ -86,7 +92,7 @@ export function WineryBrowser({
       return b.w.rankScore - a.w.rankScore || (a.d ?? 0) - (b.d ?? 0) || a.w.name.localeCompare(b.w.name);
     });
     return rows;
-  }, [catalog.wineries, region, grape, place, placeRow, radius, guests, food, access, tlang, sort]);
+  }, [catalog.wineries, region, grape, place, placeRow, radius, guests, food, access, short, priv, transfer, tlang, sort]);
 
   const pins = results
     .filter(({ w }) => w.approxLat !== null && w.approxLng !== null)
@@ -97,14 +103,14 @@ export function WineryBrowser({
         lat: w.approxLat!,
         lng: w.approxLng!,
         label: w.name,
-        sub: price !== null ? `${dict.catalog.card.from} ${formatEuro(price, lang)}` : undefined,
+        sub: price !== null ? `${dict.catalog.card.from} ${formatEuro(price, lang)}${approxUsd(price, lang) ? ` (${approxUsd(price, lang)})` : ""}` : undefined,
         href: `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/${lang}/wineries/${w.slug}`,
       };
     });
 
   const select = "mt-1 w-full rounded-xl border border-line bg-background px-3 py-2 text-base";
   const label = "block text-sm font-semibold";
-  const anyFilter = [region, place, grape, guests, food, access, tlang].some(Boolean) && !Object.keys(preset).length;
+  const anyFilter = [region, place, grape, guests, food, access, short, priv, transfer, tlang].some(Boolean) && !Object.keys(preset).length;
 
   return (
     <div className="grid gap-8 lg:grid-cols-[260px_minmax(0,1fr)]">
@@ -170,12 +176,28 @@ export function WineryBrowser({
             ))}
           </select>
         </label>
+        <fieldset className="flex flex-col gap-3 rounded-xl bg-panel p-3">
+          <legend className="sr-only">{f.shortHint}</legend>
+          <p className="text-sm font-semibold text-terracotta">{f.shortHint}</p>
+          <label className="flex items-center gap-2 text-sm">
+            <input type="checkbox" className="size-5 accent-wine" checked={short} onChange={(e) => set("short", e.target.checked ? "1" : "")} />
+            {f.short}
+          </label>
+          <label className="flex items-center gap-2 text-sm">
+            <input type="checkbox" className="size-5 accent-wine" checked={transfer} onChange={(e) => set("transfer", e.target.checked ? "1" : "")} />
+            {f.transfer}
+          </label>
+          <label className="flex items-center gap-2 text-sm">
+            <input type="checkbox" className="size-5 accent-wine" checked={priv} onChange={(e) => set("private", e.target.checked ? "1" : "")} />
+            {f.private}
+          </label>
+        </fieldset>
         <label className="flex items-center gap-2 text-sm">
-          <input type="checkbox" className="size-5" checked={food} onChange={(e) => set("food", e.target.checked ? "1" : "")} />
+          <input type="checkbox" className="size-5 accent-wine" checked={food} onChange={(e) => set("food", e.target.checked ? "1" : "")} />
           {f.food}
         </label>
         <label className="flex items-center gap-2 text-sm">
-          <input type="checkbox" className="size-5" checked={access} onChange={(e) => set("access", e.target.checked ? "1" : "")} />
+          <input type="checkbox" className="size-5 accent-wine" checked={access} onChange={(e) => set("access", e.target.checked ? "1" : "")} />
           {f.wheelchair}
         </label>
         {anyFilter && (
@@ -191,7 +213,7 @@ export function WineryBrowser({
               <ul className="mt-1 space-y-1">
                 {regions.map((r) => (
                   <li key={r.slug}>
-                    <Link className="text-sea hover:underline" href={`/${lang}/regions/${r.slug}`}>
+                    <Link className="text-wine hover:underline" href={`/${lang}/regions/${r.slug}`}>
                       {t(r.name, lang)}
                     </Link>{" "}
                     <span className="text-muted">({catalog.wineries.filter((w) => w.locationSlugs.includes(r.slug)).length})</span>
@@ -204,7 +226,7 @@ export function WineryBrowser({
               <ul className="mt-1 space-y-1">
                 {grapes.map((g) => (
                   <li key={g.slug}>
-                    <Link className="text-sea hover:underline" href={`/${lang}/grapes/${g.slug}`}>{g.name}</Link>{" "}
+                    <Link className="text-wine hover:underline" href={`/${lang}/grapes/${g.slug}`}>{g.name}</Link>{" "}
                     <span className="text-muted">({dict.catalog.colors[g.color]})</span>
                   </li>
                 ))}
@@ -215,7 +237,7 @@ export function WineryBrowser({
               <ul className="mt-1 space-y-1">
                 {places.map((p) => (
                   <li key={p.slug}>
-                    <Link className="text-sea hover:underline" href={`/${lang}/places/${p.slug}`}>{t(p.name, lang)}</Link>
+                    <Link className="text-wine hover:underline" href={`/${lang}/places/${p.slug}`}>{t(p.name, lang)}</Link>
                   </li>
                 ))}
               </ul>

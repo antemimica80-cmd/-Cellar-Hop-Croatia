@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "Cellar Hop Croatia – book wine tastings at Croatian wineries",
-    "description": "Find a winery, pick a time and pay online. Wine tastings from Istria to Pelješac, hosted by the winemakers themselves."
+    "title": "Cellar Hop Croatia | Book wine tastings with Croatian winemaking families",
+    "description": "Taste Plavac Mali above the Adriatic, hosted by the family who makes it. Clear prices, what's included, and free cancellation up to 48 hours before."
   },
   "nav": {
     "wineries": "Wineries",
@@ -10,35 +10,58 @@
     "login": "Winery login"
   },
   "home": {
-    "title": "Book a tasting at Croatia's wineries",
-    "subtitle": "From Istria to Pelješac: choose a winery, pick a time and pay online. The winemaker will be expecting you.",
+    "title": "Taste Croatia where the wine is made",
+    "subtitle": "Sit down in a stone cellar above the sea and taste with the family who made the wine. Easy to book from Dubrovnik, Split or Hvar, even from a cruise stop.",
     "search": {
       "region": "Region",
       "anyRegion": "All of Croatia",
       "date": "Date",
       "guests": "Guests",
-      "submit": "Search"
+      "submit": "Find tastings"
     },
-    "comingSoon": "Bookings open in April 2027. The first wineries are joining now.",
+    "comingSoon": "Bookings open in April 2027. The first family wineries are joining now.",
     "stepsTitle": "How it works",
     "steps": [
       {
-        "title": "Find your tasting",
-        "text": "Search by region, grape variety or the town you are staying in."
+        "title": "Pick your tasting",
+        "text": "Search by the town you're staying in, a region or a grape. Every listing shows the price, length and what's included."
       },
       {
         "title": "Book or ask",
-        "text": "Book instantly, or send one request to several wineries and take the first yes."
+        "text": "Book instantly, or send one request to several wineries and take the first yes. Most reply within hours."
       },
       {
         "title": "Pay securely",
-        "text": "Pay by card. Free cancellation up to 48 hours before your tasting."
+        "text": "Pay by card in euros. Free cancellation up to 48 hours before."
       },
       {
-        "title": "Meet the winemaker",
-        "text": "Get the address and directions in your voucher, then rate your visit."
+        "title": "Meet the family",
+        "text": "Your voucher has the exact address and directions. Afterwards, tell other travelers how it was."
       }
-    ]
+    ],
+    "eyebrow": "Family wine cellars of Croatia",
+    "stayingIn": "Staying in",
+    "trust": [
+      {
+        "title": "Free cancellation",
+        "text": "Cancel up to 48 hours before your tasting and get a full refund."
+      },
+      {
+        "title": "No booking fees",
+        "text": "The price you see is the price you pay, in euros. No service fee on top."
+      },
+      {
+        "title": "Everything up front",
+        "text": "What's included, how long it takes, how to get there and real guest reviews."
+      },
+      {
+        "title": "Hosted by the family",
+        "text": "Small, family-run cellars where the winemaker pours the wine."
+      }
+    ],
+    "grapesTitle": "Croatian wine in 60 seconds",
+    "grapesIntro": "Croatia has been making wine for more than 2,000 years, mostly from grapes you won't find anywhere else. Here are four to start with.",
+    "grapesMore": "Find wineries pouring {grape}"
   },
   "forWineries": {
     "title": "For wineries",
@@ -62,7 +85,8 @@
   },
   "footer": {
     "adultsOnly": "Wine tastings are for guests aged 18 and over.",
-    "rights": "Cellar Hop Croatia"
+    "rights": "Cellar Hop Croatia",
+    "tagline": "Wine tastings with Croatian winemaking families, from Istria to Pelješac."
   },
   "catalog": {
     "title": "Wineries you can visit",
@@ -83,7 +107,11 @@
       "language": "Tasting language",
       "anyLanguage": "Any language",
       "reset": "Clear filters",
-      "show": "Show results"
+      "show": "Show results",
+      "short": "2 hours or less",
+      "private": "Private tasting possible",
+      "transfer": "Transport can be arranged",
+      "shortHint": "Short on time or on a cruise stop?"
     },
     "sort": {
       "label": "Sort",
@@ -96,11 +124,13 @@
     "card": {
       "from": "from",
       "perPerson": "per person",
-      "minutes": "{n} min",
       "food": "Food included",
       "newListing": "New",
       "responds": "Usually replies within {t}",
-      "km": "{n} km"
+      "km": "{n} km",
+      "freeCancel": "Free cancellation",
+      "private": "Private option",
+      "transfer": "Transport option"
     },
     "browseBy": {
       "regions": "Wine regions",
@@ -123,7 +153,6 @@
     "wines": "Wines poured",
     "languages": "Languages",
     "guests": "{min}–{max} guests",
-    "duration": "{n} min",
     "foodIncluded": "Food included",
     "bookingMode": {
       "instant": "Instant booking",
@@ -143,7 +172,27 @@
     "backToList": "All wineries",
     "noReviews": "No reviews yet",
     "reviews": "{n} reviews",
-    "founded": "Founded {y}"
+    "founded": "Founded {y}",
+    "included": "What's included",
+    "privateTour": "Private tasting available for your group",
+    "transfer": "Transport can be arranged",
+    "cancellation": {
+      "title": "Free cancellation up to 48 hours before",
+      "text": "Plans change. Cancel up to 48 hours before your tasting and you get a full refund. After that the winery has already prepared for you, so the booking is not refundable."
+    },
+    "gettingThere": "Getting there",
+    "distanceFrom": "About {n} km from {place} as the crow flies",
+    "reviewsTitle": "Guest reviews",
+    "reviewsEmpty": "This winery is new on Cellar Hop, so there are no reviews yet. After each visit, guests rate four things:",
+    "reviewCategories": [
+      "The wine",
+      "The host",
+      "The setting",
+      "Value for money"
+    ],
+    "checkAvailability": "Check availability",
+    "payNote": "You pay in euros. Dollar amounts are approximate.",
+    "aboutGrapes": "The grapes, simply explained"
   },
   "languageNames": {
     "en": "English",
@@ -151,5 +200,10 @@
     "hr": "Croatian",
     "it": "Italian",
     "fr": "French"
+  },
+  "grape": {
+    "taste": "What it tastes like",
+    "like": "If you know",
+    "findWineries": "Wineries pouring it"
   }
 }

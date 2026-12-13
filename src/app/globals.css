@@ -1,11 +1,17 @@
 @import "tailwindcss";
 
+/*
+ * Warm Dalmatian palette: limestone, terracotta roof tiles, olive and vine leaves,
+ * the Adriatic, and deep Plavac Mali red. One light theme on purpose: the brand
+ * should feel like sunlit stone on every phone, including ones set to dark mode.
+ */
 :root {
-  --background: #ffffff;
-  --foreground: #1d1418;
-  --muted: #5e4e55;
-  --panel: #f6f2f3;
-  --line: #e4dadd;
+  --background: #faf6ef;
+  --foreground: #2b211c;
+  --muted: #6e6056;
+  --panel: #f2eadd;
+  --line: #e3d7c5;
+  color-scheme: light;
 }
 
 @theme inline {
@@ -14,21 +20,14 @@
   --color-muted: var(--muted);
   --color-panel: var(--panel);
   --color-line: var(--line);
-  --color-wine: #5a1230;
-  --color-wine-light: #7a1d42;
-  --color-sea: #0b6b8a;
+  --color-wine: #6b1f2e;
+  --color-wine-light: #8c2f40;
+  --color-terracotta: #b4532a;
+  --color-olive: #5f6b3c;
+  --color-sea: #1d5f74;
+  --color-stone: #e9dcc6;
   --font-sans: var(--font-inter);
-  --font-display: var(--font-outfit);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #140a0e;
-    --foreground: #f3ecee;
-    --muted: #c4b3b9;
-    --panel: #1f1217;
-    --line: #3a2830;
-  }
+  --font-display: var(--font-fraunces);
 }
 
 body {

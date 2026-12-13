@@ -27,13 +27,15 @@ export const getCatalog = cache(async (): Promise<Catalog> => {
     db
       .from("wineries")
       .select(
-        `slug, name, location_id, approx_lat, approx_lng, story_en, story_de, story_hr, founded_year,
+        `slug, name, location_id, approx_lat, approx_lng, story_en, story_de, story_hr, getting_there_en, getting_there_de, getting_there_hr, founded_year,
          wheelchair_access, free_parking, wine_shop, avg_response_minutes, rating_avg, rating_count, rank_score,
          winery_popular_places ( popular_places ( slug ) ),
          photos ( storage_path, is_cover, sort_order ),
          wines ( id, name, vintage, color, wine_grapes ( grape_variety_id ) ),
          experiences ( slug, title_en, title_de, title_hr, description_en, description_de, duration_minutes,
            price_cents, min_guests, max_guests, food_included, languages, booking_mode, instant_after_days, is_active,
+           includes_en, includes_de, includes_hr, private_available, transfer_available,
+           transfer_note_en, transfer_note_de, transfer_note_hr,
            experience_wines ( wine_id ) )`,
       )
       .eq("status", "approved"),
@@ -95,6 +97,10 @@ export const getCatalog = cache(async (): Promise<Catalog> => {
           bookingMode: e.booking_mode,
           instantAfterDays: e.instant_after_days,
           wines: (e.experience_wines ?? []).map((x: any) => wines.get(x.wine_id)).filter(Boolean),
+          includes: loc(e, "includes"),
+          privateAvailable: e.private_available,
+          transferAvailable: e.transfer_available,
+          transferNote: loc(e, "transfer_note"),
         }));
       const locs = chain(w.location_id);
       const allWines = [...wines.values()] as { grapeSlugs: string[] }[];
@@ -108,6 +114,7 @@ export const getCatalog = cache(async (): Promise<Catalog> => {
         approxLat: w.approx_lat,
         approxLng: w.approx_lng,
         story: loc(w, "story"),
+        gettingThere: loc(w, "getting_there"),
         foundedYear: w.founded_year,
         wheelchairAccess: w.wheelchair_access,
         freeParking: w.free_parking,
