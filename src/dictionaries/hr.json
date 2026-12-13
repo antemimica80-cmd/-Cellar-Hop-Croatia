@@ -4,12 +4,16 @@
     "description": "Kušajte Plavac mali iznad Jadrana, uz obitelj koja ga proizvodi. Jasne cijene, jasno što je uključeno i besplatno otkazivanje do 48 sati prije."
   },
   "nav": {
-    "wineries": "Degustacije",
+    "wineries": "Vinarije",
     "croatianWine": "Hrvatsko vino",
     "howItWorks": "Kako radi",
     "forWineries": "Za vinarije",
     "login": "Prijava za vinarije",
-    "menu": "Izbornik"
+    "menu": "Izbornik",
+    "tastings": "Degustacije",
+    "search": "Traži",
+    "wineGuide": "Vodič kroz vino",
+    "towns": "Mjesta"
   },
   "home": {
     "title": "Vino, s ljudima",
@@ -130,7 +134,20 @@
       "short": "Do 2 sata",
       "private": "Moguća privatna degustacija",
       "transfer": "Moguć prijevoz",
-      "shortHint": "Malo vremena ili ste s kruzera?"
+      "shortHint": "Malo vremena ili ste s kruzera?",
+      "refine": "Filteri",
+      "close": "Zatvori",
+      "date": "Datum",
+      "anyDate": "Bilo koji datum",
+      "price": "Cijena",
+      "anyPrice": "Bilo koja cijena",
+      "priceUpTo": "Do {p}",
+      "priceFrom": "Od {p}",
+      "languages": "Jezici",
+      "more": "Više filtera",
+      "where": "Gdje",
+      "anywhere": "Cijela Hrvatska",
+      "who": "Tko"
     },
     "sort": {
       "label": "Poredak",
@@ -164,7 +181,22 @@
       "sparkling": "Pjenušava",
       "dessert": "Desertna"
     },
-    "map": "Karta"
+    "map": "Karta",
+    "seeDates": "Pogledaj termine",
+    "all": "Sve",
+    "showMap": "Prikaži kartu",
+    "hideMap": "Sakrij kartu",
+    "browse": "Pregledaj",
+    "tastingsTitle": "Degustacije vina u Hrvatskoj",
+    "tastingsCount": "{n} degustacija",
+    "tastingsEmpty": "Nijedna degustacija još ne odgovara ovim filterima. Probajte drugi datum ili manje filtera.",
+    "badges": {
+      "recommended": "Preporučeno",
+      "tasting": "Posjet i degustacija",
+      "foodWine": "Hrana i vino",
+      "instant": "Odmah rezervirajte",
+      "request": "Rezervacija na upit"
+    }
   },
   "winery": {
     "about": "O vinariji",
