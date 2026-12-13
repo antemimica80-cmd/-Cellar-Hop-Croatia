@@ -12,8 +12,8 @@
     "menu": "Menü"
   },
   "home": {
-    "title": "Kroatien schmecken, wo der Wein entsteht",
-    "subtitle": "Im Steinkeller über dem Meer, mit der Familie, die den Wein gemacht hat. Einfach zu buchen ab Dubrovnik, Split oder Hvar, auch beim Kreuzfahrt-Landgang.",
+    "title": "Wein, mit den Menschen,",
+    "subtitle": "Kleine Familienkeller in ganz Kroatien öffnen ihre Türen. Keller wählen, Uhrzeit aussuchen und am Familientisch Platz nehmen. Gut erreichbar von Dubrovnik, Split und Hvar.",
     "search": {
       "region": "Region",
       "anyRegion": "Ganz Kroatien",
@@ -41,7 +41,7 @@
         "text": "Im Gutschein stehen genaue Adresse und Anfahrt. Danach können Sie Ihren Besuch bewerten."
       }
     ],
-    "eyebrow": "Familienweinkeller in Kroatien",
+    "eyebrow": "Weinproben in ganz Kroatien",
     "stayingIn": "Sie sind in",
     "trust": [
       {
@@ -62,13 +62,29 @@
       }
     ],
     "grapesTitle": "Kroatischer Wein in 60 Sekunden",
-    "grapesIntro": "In Kroatien wird seit über 2.000 Jahren Wein gemacht, meist aus Rebsorten, die es sonst nirgends gibt. Vier für den Anfang:",
-    "grapesMore": "Weingüter mit {grape}"
+    "grapesIntro": "In Kroatien wachsen Rebsorten, von denen die meisten Gäste nie gehört haben. So schmeckt jede, in ein, zwei Sätzen.",
+    "grapesMore": "Weingüter mit {grape}",
+    "titleAccent": "die ihn machen.",
+    "weekEyebrow": "Keller der Woche",
+    "weekTitle": "Familien,",
+    "weekAccent": "die jetzt einschenken",
+    "allTastings": "Alle Weinproben",
+    "seeTasting": "Zur Weinprobe",
+    "grapesHeading": "Vier Rebsorten,",
+    "grapesAccent": "eine kurze Lektion",
+    "townsEyebrow": "Nur einen Tag an Land?",
+    "townsTitle": "Passend",
+    "townsAccent": "zu Ihrem Aufenthalt",
+    "townsCount": "{n} Keller in der Nähe",
+    "townsOne": "1 Keller in der Nähe",
+    "townsSoon": "Keller folgen bald",
+    "stepsAccent": "in vier Schritten"
   },
   "forWineries": {
-    "title": "Für Weingüter",
+    "title": "Sie haben einen Keller?",
     "text": "Die Teilnahme ist kostenlos. Provision fällt nur für durchgeführte Weinproben an, das Geld kommt 24 Stunden nach dem Besuch.",
-    "cta": "Zum Weingut-Konto"
+    "cta": "Zum Weingut-Konto",
+    "titleAccent": "Lassen Sie sich finden."
   },
   "auth": {
     "title": "Login für Weingüter",

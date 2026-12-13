@@ -12,8 +12,8 @@
     "menu": "Izbornik"
   },
   "home": {
-    "title": "Kušajte Hrvatsku ondje gdje vino nastaje",
-    "subtitle": "Sjednite u kameni podrum iznad mora i kušajte vino s obitelji koja ga je napravila. Lako za rezervirati iz Dubrovnika, Splita ili Hvara, čak i s kruzera.",
+    "title": "Vino, s ljudima",
+    "subtitle": "Mali obiteljski podrumi diljem Hrvatske otvaraju vrata gostima. Odaberite podrum i termin pa sjednite za obiteljski stol. Lako dostupno iz Dubrovnika, Splita i Hvara.",
     "search": {
       "region": "Regija",
       "anyRegion": "Cijela Hrvatska",
@@ -41,7 +41,7 @@
         "text": "U vaučeru su točna adresa i upute. Nakon posjeta ocijenite iskustvo."
       }
     ],
-    "eyebrow": "Obiteljski vinski podrumi Hrvatske",
+    "eyebrow": "Degustacije diljem Hrvatske",
     "stayingIn": "Boravite u",
     "trust": [
       {
@@ -62,13 +62,29 @@
       }
     ],
     "grapesTitle": "Hrvatsko vino u 60 sekundi",
-    "grapesIntro": "U Hrvatskoj se vino radi više od 2000 godina, uglavnom od sorti kojih nema nigdje drugdje. Evo četiri za početak.",
-    "grapesMore": "Vinarije s {grape}"
+    "grapesIntro": "U Hrvatskoj rastu sorte za koje većina gostiju nikad nije čula. Evo kakvog je koja okusa, u rečenici-dvije.",
+    "grapesMore": "Vinarije s {grape}",
+    "titleAccent": "koji su ga napravili.",
+    "weekEyebrow": "Podrum tjedna",
+    "weekTitle": "Obitelji",
+    "weekAccent": "koje upravo toče",
+    "allTastings": "Sve degustacije",
+    "seeTasting": "Pogledaj degustaciju",
+    "grapesHeading": "Četiri sorte,",
+    "grapesAccent": "jedna kratka lekcija",
+    "townsEyebrow": "Samo dan na kopnu?",
+    "townsTitle": "Uklopite",
+    "townsAccent": "u svoj boravak",
+    "townsCount": "{n} podruma u blizini",
+    "townsOne": "1 podrum u blizini",
+    "townsSoon": "Podrumi stižu uskoro",
+    "stepsAccent": "u četiri koraka"
   },
   "forWineries": {
-    "title": "Za vinarije",
+    "title": "Imate podrum?",
     "text": "Upis je besplatan. Proviziju plaćate samo za održane degustacije, a novac stiže 24 sata nakon što gosti odu.",
-    "cta": "Prijava u račun vinarije"
+    "cta": "Prijava u račun vinarije",
+    "titleAccent": "Neka vas gosti pronađu."
   },
   "auth": {
     "title": "Prijava za vinarije",

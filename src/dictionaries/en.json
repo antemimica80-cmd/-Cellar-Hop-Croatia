@@ -12,8 +12,8 @@
     "menu": "Menu"
   },
   "home": {
-    "title": "Taste Croatia where the wine is made",
-    "subtitle": "Sit down in a stone cellar above the sea and taste with the family who made the wine. Easy to book from Dubrovnik, Split or Hvar, even from a cruise stop.",
+    "title": "Wine, with the people",
+    "subtitle": "Small family cellars across Croatia open their doors to visitors. Pick one, choose a time, and sit down at the family table. Easy to reach from Dubrovnik, Split and Hvar.",
     "search": {
       "region": "Region",
       "anyRegion": "All of Croatia",
@@ -41,7 +41,7 @@
         "text": "Your voucher has the exact address and directions. Afterwards, tell other travelers how it was."
       }
     ],
-    "eyebrow": "Family wine cellars of Croatia",
+    "eyebrow": "Wine tastings across Croatia",
     "stayingIn": "Staying in",
     "trust": [
       {
@@ -62,13 +62,29 @@
       }
     ],
     "grapesTitle": "Croatian wine in 60 seconds",
-    "grapesIntro": "Croatia has been making wine for more than 2,000 years, mostly from grapes you won't find anywhere else. Here are four to start with.",
-    "grapesMore": "Find wineries pouring {grape}"
+    "grapesIntro": "Croatia grows grapes most visitors have never heard of. Here is what each one tastes like, in a line or two.",
+    "grapesMore": "Find wineries pouring {grape}",
+    "titleAccent": "who made it.",
+    "weekEyebrow": "Cellar of the week",
+    "weekTitle": "Families",
+    "weekAccent": "pouring now",
+    "allTastings": "All tastings",
+    "seeTasting": "See the tasting",
+    "grapesHeading": "Four grapes,",
+    "grapesAccent": "one short lesson",
+    "townsEyebrow": "On a cruise stop?",
+    "townsTitle": "Plan it",
+    "townsAccent": "around your stay",
+    "townsCount": "{n} cellars nearby",
+    "townsOne": "1 cellar nearby",
+    "townsSoon": "Cellars joining soon",
+    "stepsAccent": "in four steps"
   },
   "forWineries": {
-    "title": "For wineries",
+    "title": "Have a cellar?",
     "text": "Joining is free. You pay a commission only on completed tastings, and the money reaches you 24 hours after your guests leave.",
-    "cta": "Log in to your winery account"
+    "cta": "Log in to your winery account",
+    "titleAccent": "Let travelers find it."
   },
   "auth": {
     "title": "Winery login",
