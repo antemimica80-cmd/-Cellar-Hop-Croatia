@@ -123,7 +123,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         </section>
       )}
 
-      <section className="mx-auto max-w-6xl px-5 pt-16">
+      <section id="grapes" className="mx-auto max-w-6xl scroll-mt-24 px-5 pt-16">
         <h2 className="font-display text-3xl font-semibold">{dict.home.grapesTitle}</h2>
         <p className="mt-3 max-w-2xl text-muted">{dict.home.grapesIntro}</p>
         <ul className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">

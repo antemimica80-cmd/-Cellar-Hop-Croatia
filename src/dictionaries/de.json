@@ -4,10 +4,12 @@
     "description": "Plavac Mali über der Adria probieren, mit der Familie, die ihn macht. Klare Preise, alle Leistungen auf einen Blick und kostenlose Stornierung bis 48 Stunden vorher."
   },
   "nav": {
-    "wineries": "Weingüter",
+    "wineries": "Weinproben",
+    "croatianWine": "Kroatischer Wein",
     "howItWorks": "So funktioniert's",
     "forWineries": "Für Weingüter",
-    "login": "Login für Weingüter"
+    "login": "Login für Weingüter",
+    "menu": "Menü"
   },
   "home": {
     "title": "Kroatien schmecken, wo der Wein entsteht",
@@ -86,7 +88,8 @@
   "footer": {
     "adultsOnly": "Weinproben nur für Gäste ab 18 Jahren.",
     "rights": "Cellar Hop Croatia",
-    "tagline": "Weinproben bei kroatischen Winzerfamilien, von Istrien bis Pelješac."
+    "tagline": "Weinproben bei kroatischen Winzerfamilien, von Istrien bis Pelješac.",
+    "visit": "Entdecken"
   },
   "catalog": {
     "title": "Weingüter zum Besuchen",
