@@ -105,7 +105,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
           </h1>
           <p className="reveal mt-5 max-w-[30em] text-[16px] leading-relaxed text-[#e2d5c4] md:text-[17px]">{h.subtitle}</p>
 
-          <Form action={`/${lang}/wineries`} className="reveal mt-7 border-t border-gold-line">
+          <Form action={`/${lang}/tastings`} className="reveal mt-7 border-t border-gold-line">
             <label className={fieldRow}>
               <span className={fieldLabel}>{s.region}</span>
               <select name="region" className={fieldControl}>
@@ -154,7 +154,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
                   {h.weekTitle} <em className="text-gold-light">{h.weekAccent}</em>
                 </h2>
               </div>
-              <Link href={`/${lang}/wineries`} className="border-b border-gold pb-1.5 text-xs tracking-[0.22em] text-gold-light uppercase">
+              <Link href={`/${lang}/tastings`} className="border-b border-gold pb-1.5 text-xs tracking-[0.22em] text-gold-light uppercase">
                 {h.allTastings} →
               </Link>
             </div>
@@ -228,7 +228,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
       </section>
 
       {/* Short on time: start from the town you are staying in. */}
-      <section className="px-6 py-[84px] sm:px-7 md:py-[130px]">
+      <section id="towns" className="scroll-mt-24 px-6 py-[84px] sm:px-7 md:py-[130px]">
         <div className="mx-auto max-w-[1280px]">
           <div className="reveal mb-12">
             <p className="eyebrow text-gold">{h.townsEyebrow}</p>
@@ -240,7 +240,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
             {towns.map((p) => (
               <Link
                 key={p.slug}
-                href={`/${lang}/wineries?place=${p.slug}`}
+                href={`/${lang}/tastings?place=${p.slug}`}
                 className="group flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-b border-gold-line py-6"
               >
                 <span className="font-display text-[42px] leading-none transition-all duration-500 group-hover:pl-3 group-hover:text-gold-light md:text-[64px]">

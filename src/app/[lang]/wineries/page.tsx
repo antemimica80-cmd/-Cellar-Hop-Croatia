@@ -18,5 +18,5 @@ export default async function WineriesPage({ params }: PageProps<"/[lang]/wineri
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
   const [dict, catalog] = await Promise.all([getDictionary(lang), getCatalog()]);
-  return <CatalogPage catalog={catalog} lang={lang} dict={dict} title={dict.catalog.title} />;
+  return <CatalogPage catalog={catalog} lang={lang} dict={dict} title={dict.catalog.title} mode="wineries" />;
 }

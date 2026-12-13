@@ -1,3 +1,6 @@
+import { BottomNav } from "@/components/bottom-nav";
+import { getCatalog } from "@/lib/catalog";
+import { t } from "@/lib/catalog-types";
 import type { Metadata } from "next";
 import { Cormorant_Garamond, Inter, Tenor_Sans } from "next/font/google";
 import Link from "next/link";
@@ -38,9 +41,17 @@ const languageNames = { en: "EN", de: "DE", hr: "HR" } as const;
 export default async function RootLayout({ children, params }: LayoutProps<"/[lang]">) {
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
-  const dict = await getDictionary(lang);
+  const [dict, catalog] = await Promise.all([getDictionary(lang), getCatalog()]);
+  // Search sheet options: regions and towns that have at least one winery.
+  const searchRegions = catalog.locations
+    .filter((l) => l.level === 1 && catalog.wineries.some((w) => w.locationSlugs.includes(l.slug)))
+    .map((l) => ({ value: l.slug, label: t(l.name, lang) }));
+  const searchPlaces = catalog.popularPlaces
+    .filter((p) => catalog.wineries.some((w) => w.popularPlaceSlugs.includes(p.slug)))
+    .map((p) => ({ value: p.slug, label: t(p.name, lang) }));
 
   const links = [
+    { href: `/${lang}/tastings`, label: dict.nav.tastings },
     { href: `/${lang}/wineries`, label: dict.nav.wineries },
     { href: `/${lang}#grapes`, label: dict.nav.croatianWine },
     { href: `/${lang}#for-wineries`, label: dict.nav.forWineries },
@@ -107,7 +118,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
             </div>
             <div className="space-y-2">
               <p className="eyebrow mb-4 text-gold">{dict.footer.visit}</p>
-              {links.slice(0, 2).map((l) => (
+              {links.slice(0, 3).map((l) => (
                 <Link key={l.href} href={l.href} className="block hover:text-ink">{l.label}</Link>
               ))}
             </div>
@@ -124,6 +135,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
             </div>
           </div>
         </footer>
+        <BottomNav lang={lang} dict={dict} regions={searchRegions} places={searchPlaces} />
       </body>
     </html>
   );

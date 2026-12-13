@@ -4,12 +4,16 @@
     "description": "Taste Plavac Mali above the Adriatic, hosted by the family who makes it. Clear prices, what's included, and free cancellation up to 48 hours before."
   },
   "nav": {
-    "wineries": "Tastings",
+    "wineries": "Wineries",
     "croatianWine": "Croatian wine",
     "howItWorks": "How it works",
     "forWineries": "For wineries",
     "login": "Winery login",
-    "menu": "Menu"
+    "menu": "Menu",
+    "tastings": "Tastings",
+    "search": "Search",
+    "wineGuide": "Wine guide",
+    "towns": "Towns"
   },
   "home": {
     "title": "Wine, with the people",
@@ -132,7 +136,18 @@
       "transfer": "Transport can be arranged",
       "shortHint": "Short on time or on a cruise stop?",
       "refine": "Refine",
-      "close": "Close"
+      "close": "Close",
+      "date": "Date",
+      "anyDate": "Any date",
+      "price": "Price",
+      "anyPrice": "Any price",
+      "priceUpTo": "Up to {p}",
+      "priceFrom": "{p} and up",
+      "languages": "Languages",
+      "more": "More filters",
+      "where": "Where",
+      "anywhere": "Anywhere in Croatia",
+      "who": "Who"
     },
     "sort": {
       "label": "Sort",
@@ -171,7 +186,17 @@
     "all": "All",
     "showMap": "Show map",
     "hideMap": "Hide map",
-    "browse": "Browse"
+    "browse": "Browse",
+    "tastingsTitle": "Wine tastings in Croatia",
+    "tastingsCount": "{n} tastings",
+    "tastingsEmpty": "No tasting matches these filters yet. Try another date or fewer filters.",
+    "badges": {
+      "recommended": "Recommended",
+      "tasting": "Visit & tasting",
+      "foodWine": "Food & wine",
+      "instant": "Instant booking",
+      "request": "Request to book"
+    }
   },
   "winery": {
     "about": "About the winery",

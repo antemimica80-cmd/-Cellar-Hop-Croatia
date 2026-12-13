@@ -4,12 +4,16 @@
     "description": "Plavac Mali über der Adria probieren, mit der Familie, die ihn macht. Klare Preise, alle Leistungen auf einen Blick und kostenlose Stornierung bis 48 Stunden vorher."
   },
   "nav": {
-    "wineries": "Weinproben",
+    "wineries": "Weingüter",
     "croatianWine": "Kroatischer Wein",
     "howItWorks": "So funktioniert's",
     "forWineries": "Für Weingüter",
     "login": "Login für Weingüter",
-    "menu": "Menü"
+    "menu": "Menü",
+    "tastings": "Weinproben",
+    "search": "Suche",
+    "wineGuide": "Weinführer",
+    "towns": "Orte"
   },
   "home": {
     "title": "Wein, mit den Menschen,",
@@ -132,7 +136,18 @@
       "transfer": "Transfer möglich",
       "shortHint": "Wenig Zeit oder Landgang?",
       "refine": "Filtern",
-      "close": "Schließen"
+      "close": "Schließen",
+      "date": "Datum",
+      "anyDate": "Beliebiges Datum",
+      "price": "Preis",
+      "anyPrice": "Beliebiger Preis",
+      "priceUpTo": "Bis {p}",
+      "priceFrom": "Ab {p}",
+      "languages": "Sprachen",
+      "more": "Weitere Filter",
+      "where": "Wo",
+      "anywhere": "Ganz Kroatien",
+      "who": "Wer"
     },
     "sort": {
       "label": "Sortieren",
@@ -171,7 +186,17 @@
     "all": "Alle",
     "showMap": "Karte zeigen",
     "hideMap": "Karte ausblenden",
-    "browse": "Stöbern"
+    "browse": "Stöbern",
+    "tastingsTitle": "Weinproben in Kroatien",
+    "tastingsCount": "{n} Weinproben",
+    "tastingsEmpty": "Noch keine Weinprobe passt zu diesen Filtern. Versuchen Sie ein anderes Datum oder weniger Filter.",
+    "badges": {
+      "recommended": "Empfohlen",
+      "tasting": "Besuch & Verkostung",
+      "foodWine": "Essen & Wein",
+      "instant": "Sofort buchen",
+      "request": "Auf Anfrage"
+    }
   },
   "winery": {
     "about": "Über das Weingut",
