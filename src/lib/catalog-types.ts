@@ -37,6 +37,11 @@ export type Experience = {
   bookingMode: BookingMode;
   instantAfterDays: number;
   wines: Wine[];
+  /** One item per line, e.g. "5 wines from our own vineyards". */
+  includes: Localized | null;
+  privateAvailable: boolean;
+  transferAvailable: boolean;
+  transferNote: Localized | null;
 };
 
 export type Winery = {
@@ -49,6 +54,8 @@ export type Winery = {
   approxLat: number | null;
   approxLng: number | null;
   story: Localized | null;
+  /** How guests reach the winery (car, taxi, ferry); the exact address stays in the voucher. */
+  gettingThere: Localized | null;
   foundedYear: number | null;
   wheelchairAccess: boolean;
   freeParking: boolean;
@@ -77,12 +84,36 @@ export const t = (value: Localized | null | undefined, lang: Lang): string =>
 export const fromPriceCents = (w: Winery): number | null =>
   w.experiences.length ? Math.min(...w.experiences.map((e) => e.priceCents)) : null;
 
+const numberLocale = (lang: Lang) => (lang === "en" ? "en-US" : lang);
+
 export const formatEuro = (cents: number, lang: Lang): string =>
-  new Intl.NumberFormat(lang === "en" ? "en-IE" : lang, {
+  new Intl.NumberFormat(numberLocale(lang), {
     style: "currency",
     currency: "EUR",
     maximumFractionDigits: cents % 100 ? 2 : 0,
   }).format(cents / 100);
+
+/**
+ * US dollars per euro, for the approximate price shown next to the euro price.
+ * Default: ECB reference rate of 10 Dec 2026 (1.0855). Update it in the env, not in code.
+ * Guests always pay in euros; the dollar amount is only a guide.
+ */
+export const usdPerEur = Number(process.env.NEXT_PUBLIC_USD_PER_EUR) || 1.0855;
+
+/** "≈ $87", rounded to whole dollars. Shown to English-language guests (mostly from the US). */
+export const approxUsd = (cents: number, lang: Lang): string | null =>
+  lang === "en"
+    ? `≈ ${new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 }).format(
+        Math.round((cents / 100) * usdPerEur),
+      )}`
+    : null;
+
+/** Lines of a multi-line localized field, trimmed and without empty lines. */
+export const lines = (value: Localized | null | undefined, lang: Lang): string[] =>
+  t(value, lang)
+    .split("\n")
+    .map((l) => l.replace(/^[-•]\s*/, "").trim())
+    .filter(Boolean);
 
 /** Great-circle distance in km. */
 export function distanceKm(aLat: number, aLng: number, bLat: number, bLng: number): number {

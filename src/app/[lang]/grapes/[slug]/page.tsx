@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CatalogPage } from "@/components/catalog-page";
+import { grapeGuide } from "@/data/grape-guide";
+import { t } from "@/lib/catalog-types";
 import { getCatalog } from "@/lib/catalog";
 import { getDictionary, hasLocale } from "@/lib/i18n";
 
@@ -24,6 +26,7 @@ export default async function GrapePage({ params }: PageProps<"/[lang]/grapes/[s
   const [dict, catalog] = await Promise.all([getDictionary(lang), getCatalog()]);
   const grape = catalog.grapes.find((g) => g.slug === slug);
   if (!grape) notFound();
+  const note = grapeGuide[slug];
   return (
     <CatalogPage
       catalog={catalog}
@@ -32,6 +35,22 @@ export default async function GrapePage({ params }: PageProps<"/[lang]/grapes/[s
       title={grape.name}
       subtitle={`${dict.catalog.browseBy.grapes} · ${dict.catalog.colors[grape.color]}`}
       preset={{ grape: slug }}
+      intro={
+        note && (
+          <div className="mt-6 grid max-w-4xl gap-4 sm:grid-cols-2">
+            <div className="rounded-2xl border border-line bg-panel p-5">
+              <h2 className="text-xs font-semibold uppercase tracking-wider text-terracotta">{dict.grape.taste}</h2>
+              <p className="mt-2 text-lg">{t(note.taste, lang)}</p>
+            </div>
+            {note.like && (
+              <div className="rounded-2xl border border-line bg-panel p-5">
+                <h2 className="text-xs font-semibold uppercase tracking-wider text-terracotta">{dict.grape.like}</h2>
+                <p className="mt-2 text-lg font-medium text-wine">{t(note.like, lang)}</p>
+              </div>
+            )}
+          </div>
+        )
+      }
     />
   );
 }

@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "Cellar Hop Croatia – Weinproben in kroatischen Weingütern buchen",
-    "description": "Weingut finden, Termin wählen, online bezahlen. Weinproben von Istrien bis Pelješac, direkt bei den Winzern."
+    "title": "Cellar Hop Croatia | Weinproben bei kroatischen Winzerfamilien buchen",
+    "description": "Plavac Mali über der Adria probieren, mit der Familie, die ihn macht. Klare Preise, alle Leistungen auf einen Blick und kostenlose Stornierung bis 48 Stunden vorher."
   },
   "nav": {
     "wineries": "Weingüter",
@@ -10,21 +10,21 @@
     "login": "Login für Weingüter"
   },
   "home": {
-    "title": "Weinproben in Kroatiens Weingütern buchen",
-    "subtitle": "Von Istrien bis Pelješac: Weingut wählen, Termin aussuchen und online bezahlen. Der Winzer erwartet Sie.",
+    "title": "Kroatien schmecken, wo der Wein entsteht",
+    "subtitle": "Im Steinkeller über dem Meer, mit der Familie, die den Wein gemacht hat. Einfach zu buchen ab Dubrovnik, Split oder Hvar, auch beim Kreuzfahrt-Landgang.",
     "search": {
       "region": "Region",
       "anyRegion": "Ganz Kroatien",
       "date": "Datum",
       "guests": "Gäste",
-      "submit": "Suchen"
+      "submit": "Weinproben finden"
     },
-    "comingSoon": "Buchungen sind ab April 2027 möglich. Die ersten Weingüter sind schon dabei.",
+    "comingSoon": "Buchungen ab April 2027. Die ersten Familienweingüter sind schon dabei.",
     "stepsTitle": "So funktioniert's",
     "steps": [
       {
-        "title": "Weinprobe finden",
-        "text": "Suchen Sie nach Region, Rebsorte oder Ihrem Urlaubsort."
+        "title": "Weinprobe wählen",
+        "text": "Suchen Sie nach Ihrem Urlaubsort, einer Region oder Rebsorte. Jedes Angebot zeigt Preis, Dauer und Leistungen."
       },
       {
         "title": "Buchen oder anfragen",
@@ -32,17 +32,40 @@
       },
       {
         "title": "Sicher bezahlen",
-        "text": "Bezahlung per Karte. Kostenlose Stornierung bis 48 Stunden vor der Weinprobe."
+        "text": "Mit Karte in Euro bezahlen. Kostenlose Stornierung bis 48 Stunden vorher."
       },
       {
-        "title": "Den Winzer treffen",
-        "text": "Adresse und Anfahrt stehen in Ihrem Gutschein. Danach bewerten Sie Ihren Besuch."
+        "title": "Die Familie treffen",
+        "text": "Im Gutschein stehen genaue Adresse und Anfahrt. Danach können Sie Ihren Besuch bewerten."
       }
-    ]
+    ],
+    "eyebrow": "Familienweinkeller in Kroatien",
+    "stayingIn": "Sie sind in",
+    "trust": [
+      {
+        "title": "Kostenlose Stornierung",
+        "text": "Bis 48 Stunden vor der Weinprobe stornieren und den vollen Betrag zurückbekommen."
+      },
+      {
+        "title": "Keine Buchungsgebühr",
+        "text": "Sie zahlen genau den angezeigten Preis in Euro. Keine Servicegebühr."
+      },
+      {
+        "title": "Alles auf einen Blick",
+        "text": "Was inklusive ist, wie lange es dauert, wie Sie hinkommen und echte Bewertungen."
+      },
+      {
+        "title": "Gastgeber ist die Familie",
+        "text": "Kleine Familienkeller, in denen der Winzer selbst einschenkt."
+      }
+    ],
+    "grapesTitle": "Kroatischer Wein in 60 Sekunden",
+    "grapesIntro": "In Kroatien wird seit über 2.000 Jahren Wein gemacht, meist aus Rebsorten, die es sonst nirgends gibt. Vier für den Anfang:",
+    "grapesMore": "Weingüter mit {grape}"
   },
   "forWineries": {
     "title": "Für Weingüter",
-    "text": "Die Teilnahme ist kostenlos. Sie zahlen nur eine Provision auf durchgeführte Weinproben, und das Geld ist 24 Stunden nach dem Besuch bei Ihnen.",
+    "text": "Die Teilnahme ist kostenlos. Provision fällt nur für durchgeführte Weinproben an, das Geld kommt 24 Stunden nach dem Besuch.",
     "cta": "Zum Weingut-Konto"
   },
   "auth": {
@@ -62,7 +85,8 @@
   },
   "footer": {
     "adultsOnly": "Weinproben nur für Gäste ab 18 Jahren.",
-    "rights": "Cellar Hop Croatia"
+    "rights": "Cellar Hop Croatia",
+    "tagline": "Weinproben bei kroatischen Winzerfamilien, von Istrien bis Pelješac."
   },
   "catalog": {
     "title": "Weingüter zum Besuchen",
@@ -83,7 +107,11 @@
       "language": "Sprache der Weinprobe",
       "anyLanguage": "Alle Sprachen",
       "reset": "Filter zurücksetzen",
-      "show": "Ergebnisse anzeigen"
+      "show": "Ergebnisse anzeigen",
+      "short": "Höchstens 2 Stunden",
+      "private": "Private Weinprobe möglich",
+      "transfer": "Transfer möglich",
+      "shortHint": "Wenig Zeit oder Landgang?"
     },
     "sort": {
       "label": "Sortieren",
@@ -96,11 +124,13 @@
     "card": {
       "from": "ab",
       "perPerson": "pro Person",
-      "minutes": "{n} Min.",
       "food": "Mit Essen",
       "newListing": "Neu",
       "responds": "Antwortet meist innerhalb von {t}",
-      "km": "{n} km"
+      "km": "{n} km",
+      "freeCancel": "Kostenlos stornierbar",
+      "private": "Privat möglich",
+      "transfer": "Transfer möglich"
     },
     "browseBy": {
       "regions": "Weinregionen",
@@ -123,7 +153,6 @@
     "wines": "Ausgeschenkte Weine",
     "languages": "Sprachen",
     "guests": "{min}–{max} Gäste",
-    "duration": "{n} Min.",
     "foodIncluded": "Mit Essen",
     "bookingMode": {
       "instant": "Sofort buchbar",
@@ -143,7 +172,27 @@
     "backToList": "Alle Weingüter",
     "noReviews": "Noch keine Bewertungen",
     "reviews": "{n} Bewertungen",
-    "founded": "Gegründet {y}"
+    "founded": "Gegründet {y}",
+    "included": "Inklusive",
+    "privateTour": "Private Weinprobe für Ihre Gruppe möglich",
+    "transfer": "Transfer kann organisiert werden",
+    "cancellation": {
+      "title": "Kostenlose Stornierung bis 48 Stunden vorher",
+      "text": "Pläne ändern sich. Bis 48 Stunden vor der Weinprobe erhalten Sie den vollen Betrag zurück. Danach hat sich das Weingut bereits auf Sie vorbereitet, und die Buchung ist nicht erstattbar."
+    },
+    "gettingThere": "Anreise",
+    "distanceFrom": "Etwa {n} km Luftlinie von {place}",
+    "reviewsTitle": "Gästebewertungen",
+    "reviewsEmpty": "Dieses Weingut ist neu bei Cellar Hop und hat noch keine Bewertungen. Nach jedem Besuch bewerten Gäste vier Dinge:",
+    "reviewCategories": [
+      "Der Wein",
+      "Der Gastgeber",
+      "Der Ort",
+      "Preis-Leistung"
+    ],
+    "checkAvailability": "Verfügbarkeit prüfen",
+    "payNote": "Sie zahlen in Euro.",
+    "aboutGrapes": "Die Rebsorten, einfach erklärt"
   },
   "languageNames": {
     "en": "Englisch",
@@ -151,5 +200,10 @@
     "hr": "Kroatisch",
     "it": "Italienisch",
     "fr": "Französisch"
+  },
+  "grape": {
+    "taste": "Wie er schmeckt",
+    "like": "Zum Vergleich",
+    "findWineries": "Weingüter mit dieser Sorte"
   }
 }
