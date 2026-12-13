@@ -1,4 +1,6 @@
--- Starter catalog. Coordinates are approximate centres for the map.
+-- Reference data the catalog needs (regions, popular places, grapes). Was seed.sql;
+-- moved into a migration so the production deploy applies it exactly once.
+-- Coordinates are approximate centres for the map.
 insert into public.locations (slug, name_hr, name_en, name_de, level, lat, lng, map_zoom) values
   ('istra', 'Istra', 'Istria', 'Istrien', 1, 45.22, 13.90, 9),
   ('kvarner', 'Kvarner', 'Kvarner', 'Kvarner', 1, 45.05, 14.60, 9),

@@ -9,7 +9,7 @@ The approved spec is the source of truth: https://claude.ai/artifact/JojApY6ux4R
 - Next.js 16 App Router, TypeScript, Tailwind CSS 4. Read `node_modules/next/dist/docs/` before using an API: `middleware` is now `src/proxy.ts`, `PageProps`/`LayoutProps` are global helpers generated at build.
 - Supabase (Postgres, Auth, Storage, RLS) via `@supabase/ssr`. Server client in `src/lib/supabase/server.ts`, browser client in `client.ts`, session refresh in `proxy.ts`.
 - Stripe Connect (Express accounts) from phase 3. Default model: separate charges and transfers; keep it switchable to destination charges.
-- Hosting: Vercel. DB region: EU (Frankfurt).
+- Hosting: Vercel. DB: Supabase project `woqqschvwssunlzzdmzn`, region West EU (Ireland, eu-west-1). Migrations deploy from main via `.github/workflows/supabase-migrations.yml`.
 
 ## Conventions
 - Every page lives under `src/app/[lang]/`; locales `en`, `de`, `hr` (default `en`). UI strings live in `src/dictionaries/*.json`, all three files must keep the same keys. Guest copy is English and German first; winery and admin UI is Croatian.
