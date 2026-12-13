@@ -1,5 +1,6 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { useEffect } from "react";
 import { createClient } from "@/lib/supabase/client";
 
@@ -8,6 +9,7 @@ import { createClient } from "@/lib/supabase/client";
  * which the server never sees. Store that session in cookies and continue to the dashboard.
  */
 export function AuthHashHandler() {
+  const router = useRouter();
   useEffect(() => {
     const hash = new URLSearchParams(window.location.hash.slice(1));
     const access_token = hash.get("access_token");
@@ -17,8 +19,8 @@ export function AuthHashHandler() {
       .auth.setSession({ access_token, refresh_token })
       .then(({ error }) => {
         window.history.replaceState(null, "", window.location.pathname + window.location.search);
-        if (!error) window.location.assign("/hr/dashboard");
+        if (!error) router.replace("/hr/dashboard");
       });
-  }, []);
+  }, [router]);
   return null;
 }
